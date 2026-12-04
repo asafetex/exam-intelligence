@@ -55,7 +55,7 @@
 - v5: append-only `ingestion_review_event` for reviewer decisions and reasons.
 - Smoke tests now expect v5 and include synthetic alert and ingestion-review lifecycle/constraint checks.
 - A loopback-only API stages QC Builder batches, supports audited review and explicit promotion, then serves canonical questions to Mini-QC sessions. Attempts persist confidence, time, answer-key/scoring snapshots, and study context; question-bank responses omit answer keys.
-- Full checkout test suites passed on 2026-12-04: 72 Exam Intelligence tests and 64 QC Builder tests in both the local source and repository mirror.
+- Full checkout test suites passed on 2026-12-04: 73 Exam Intelligence tests and 64 QC Builder tests in both the local source and repository mirror.
 - Session topic diagnostics summarize attempt accuracy, confidence and response time.
 
 ## Immediate next action

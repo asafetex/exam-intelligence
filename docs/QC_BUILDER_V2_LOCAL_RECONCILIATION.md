@@ -11,7 +11,7 @@ O QC Dataset Builder Ã© agora o ETL local de aquisiÃ§Ã£o/normalizaÃ§Ã£
 - API local no Exam Intelligence para staging/quarentena, promoÃ§Ã£o explÃ­cita, leitura da questÃ£o canÃ´nica, criaÃ§Ã£o de sessÃ£o e registro append-only de tentativa.
 - Mapeamento de fonte, lote, questÃ£o canÃ´nica, ocorrÃªncia, alternativas, estÃ­mulo e gabarito versionado Ã s tabelas existentes do schema v5.
 - SessÃµes preservam confianÃ§a prÃ©-feedback, duraÃ§Ã£o, resposta inicial/final, ocorrÃªncia e snapshot de gabarito/identidade para permitir leitura posterior da telemetria.
-- 64 testes do Builder e 72 testes do Exam Intelligence passaram no checkout que originou esta atualizaÃ§Ã£o.
+- 64 testes do Builder e 73 testes do Exam Intelligence passaram no checkout que originou esta atualizaÃ§Ã£o.
 
 ## ConteÃºdo que nÃ£o foi transferido
 

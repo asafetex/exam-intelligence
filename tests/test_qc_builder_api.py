@@ -57,7 +57,9 @@ def sample_batch(rights_status="user_authorized"):
 def test_qc_batch_is_staged_promoted_and_used_for_attempt_telemetry(tmp_path):
     client = TestClient(create_app(database_path=tmp_path / "ei.sqlite", project_root=ROOT))
 
-    staged = client.post("/api/v1/ingestion/qc-builder", json=sample_batch()).json()
+    batch = sample_batch()
+    batch["questions"][0]["stimulus"] = "A short synthetic passage used by this question."
+    staged = client.post("/api/v1/ingestion/qc-builder", json=batch).json()
     assert staged["status"] == "staged"
     assert staged["ready_for_review"] == 1
     batch_id = staged["batch_id"]
@@ -70,6 +72,7 @@ def test_qc_batch_is_staged_promoted_and_used_for_attempt_telemetry(tmp_path):
     assert len(bank) == 1
     assert "answer_key" not in bank[0]
     assert bank[0]["options"][1]["text"] == "4"
+    assert bank[0]["stimulus"] == ["A short synthetic passage used by this question."]
 
     question_id = bank[0]["question_id"]
     session = client.post("/api/v1/sessions", json={
@@ -87,6 +90,7 @@ def test_qc_batch_is_staged_promoted_and_used_for_attempt_telemetry(tmp_path):
     repeated = client.get(f"/api/v1/sessions/{session['session_id']}/next").json()
     assert repeated["session_item_id"] == next_item["session_item_id"]
     assert next_item["stem"].endswith("2 + 2?")
+    assert next_item["stimulus"] == ["A short synthetic passage used by this question."]
     assert "answer_key" not in next_item
 
     missing_confidence = client.post(f"/api/v1/sessions/{session['session_id']}/attempts", json={
@@ -126,6 +130,7 @@ def test_api_health_and_validation(tmp_path):
     page = client.get("/mini-qc")
     assert page.status_code == 200
     assert "Confiança antes do feedback" in page.text
+    assert 'id="stimulus"' in page.text
     assert "/api/v1/sessions/" in page.text
     invalid = client.post("/api/v1/ingestion/qc-builder", json={"schema_version": 0})
     assert invalid.status_code == 422
@@ -146,3 +151,41 @@ def test_review_decision_is_audited_and_acceptance_requires_confirmed_rights(tmp
     assert audit == ("local-operator", "accepted", "Synthetic fixture reviewed")
     promoted = client.post(f"/api/v1/ingestion/batches/{batch['batch_id']}/promote", json={"confirm": True})
     assert promoted.json()["promoted"] == 1
+
+
+def test_cross_exam_recurrence_and_option_identity_are_preserved(tmp_path):
+    client = TestClient(create_app(database_path=tmp_path / "identity.sqlite", project_root=ROOT))
+    batches = []
+    for exam_id, year, stimulus, reorder in [
+        ("exam-one", 2025, None, False),
+        ("exam-two", 2024, None, True),
+        ("exam-three", 2023, "A new shared passage.", False),
+    ]:
+        batch = sample_batch()
+        batch["exam"]["external_id"] = exam_id
+        batch["exam"]["year"] = year
+        batch["questions"][0]["stimulus"] = stimulus
+        if reorder:
+            batch["questions"][0]["options"] = [
+                {"label": "A", "text": "4", "position": 0},
+                {"label": "B", "text": "3", "position": 1},
+            ]
+            batch["questions"][0]["answer_key"] = "A"
+        staged = client.post("/api/v1/ingestion/qc-builder", json=batch).json()
+        client.post(f"/api/v1/ingestion/batches/{staged['batch_id']}/promote", json={"confirm": True})
+        batches.append(staged["batch_id"])
+
+    with __import__("sqlite3").connect(tmp_path / "identity.sqlite") as conn:
+        exam_questions = dict(conn.execute(
+            """SELECT json_extract(e.metadata_json, '$.external_id'), o.question_id
+               FROM question_occurrence o JOIN exam_form f ON f.form_id=o.form_id
+               JOIN exam e ON e.exam_id=f.exam_id"""))
+        occurrences = conn.execute("SELECT COUNT(*) FROM question_occurrence").fetchone()[0]
+    assert exam_questions["exam-one"] == exam_questions["exam-two"]
+    assert exam_questions["exam-one"] != exam_questions["exam-three"]
+    assert occurrences == 3  # recurrence remains attached to each distinct exam form
+
+    bank = client.get("/api/v1/question-bank/questions?limit=20").json()["items"]
+    recurring_id = next(q["question_id"] for q in bank if q["stimulus"] == [])
+    multi = client.post("/api/v1/sessions", json={"question_ids": [recurring_id]})
+    assert multi.status_code == 422  # client must choose which exam occurrence to practice
