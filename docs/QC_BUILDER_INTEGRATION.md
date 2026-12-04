@@ -4,6 +4,8 @@
 **Contract:** `question_batch_v0`
 **API:** local loopback only by default.
 
+For the handoff to the Exam Intelligence structure built in another conversation, start at [`SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md`](SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md).
+
 ## One learning system
 
 The QC Dataset Builder collects and normalizes question sources. Exam Intelligence owns the canonical question/occurrence/key model and the candidate session and learning telemetry. The integration is a versioned ingestion adapter plus API over the existing Exam Intelligence SQLite database; it does not introduce a second canonical bank.

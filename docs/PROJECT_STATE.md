@@ -4,6 +4,8 @@
 
 **Current DB schema version:** 5
 
+**Cross-project handoff:** [`SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md`](SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md) is the entrypoint for the complementary project built in the other ChatGPT conversation.
+
 **Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. The question_batch_v0 adapter, loopback API, audited review/promotion, Mini-QC, attempt/context persistence and session topic diagnostic are implemented. A local-only dry run found 564 questions in 45 exam groups, including 381 official keys and 15 annulled items; no corpus records were synchronized. M001 remains active until an authorized 1,000+ corpus, official VUNESP exam/key and real local attempt are evidenced.
 
 **Active milestone:** M001 — Corpus In → First Attempt Out
