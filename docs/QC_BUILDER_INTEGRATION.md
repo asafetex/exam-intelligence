@@ -71,12 +71,13 @@ The default rights status is `unknown`. A user may provide a reviewed status exp
 - `GET /api/v1/sessions/{session_id}/next`: retrieve the next question before feedback.
 - `POST /api/v1/sessions/{session_id}/attempts`: persist first/final response, confidence 1–5, duration, key/version and scoring snapshot. Confidence is required before the endpoint returns correctness.
 - `GET /api/v1/sessions/{session_id}/results`: read persisted outcomes and evidence snapshots.
+- `GET /api/v1/sessions/{session_id}/diagnostics/topics`: summarize attempts, scored accuracy, confidence and response time by source topic for that session.
 - `GET /mini-qc`: local practice screen backed by the same question-bank, session and attempt API.
 
 Question identity includes stimulus text and media references. Session creation accepts `items` containing both `question_id` and `occurrence_id` when a question has multiple presentations. Repeated `next` requests return the currently shown item until its attempt is recorded.
 
 ## Validation and remaining M001 evidence
 
-Integration tests cover schema validation, rights/media quarantine, idempotent promotion, question-bank retrieval, session context, confidence-before-feedback and versioned key/scoring snapshots. They do not demonstrate a 1,000-question import or an official exam/key load. Those M001 dataset acceptance criteria still require an authorized representative corpus and local run. The previous local Builder DB is private and is not copied into GitHub; it must be synced deliberately by the operator after reviewing rights.
+Integration tests cover schema validation, rights/media quarantine, audited review, idempotent promotion, question-bank retrieval, session context, confidence-before-feedback, versioned key/scoring snapshots and topic diagnostics. They do not demonstrate a 1,000-question import or an official exam/key load. Those M001 dataset acceptance criteria still require an authorized representative corpus and local run. The previous local Builder DB is private and is not copied into GitHub; it must be synced deliberately by the operator after reviewing rights.
 
 The question_batch_v0 contract can represent media locators, but binary media remains local. Any question whose stimulus depends on a missing image is held for review until a supported local asset transfer path is designed.

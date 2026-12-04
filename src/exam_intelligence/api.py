@@ -679,6 +679,33 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
             for row in rows
         ]}
 
+    @app.get("/api/v1/sessions/{session_id}/diagnostics/topics")
+    def topic_diagnostic(session_id: str):
+        with connect() as conn:
+            if not conn.execute("SELECT 1 FROM practice_session WHERE session_id=?", (session_id,)).fetchone():
+                raise HTTPException(status_code=404, detail="session not found")
+            rows = conn.execute(
+                """SELECT COALESCE(json_extract(o.metadata_json, '$.topic_path'),
+                                   json_extract(o.metadata_json, '$.subject'), 'Unclassified') AS topic,
+                          COUNT(a.attempt_id) AS attempts,
+                          SUM(CASE WHEN a.correctness IS NOT NULL THEN 1 ELSE 0 END) AS scored,
+                          SUM(CASE WHEN a.correctness=1 THEN 1 ELSE 0 END) AS correct,
+                          AVG(a.confidence) AS mean_confidence,
+                          AVG(a.response_time_ms) AS mean_response_time_ms
+                   FROM session_item si
+                   JOIN question_occurrence o ON o.occurrence_id=si.occurrence_id
+                   JOIN attempt a ON a.session_item_id=si.session_item_id
+                   WHERE si.session_id=?
+                   GROUP BY topic ORDER BY topic""", (session_id,),
+            ).fetchall()
+        topics = []
+        for row in rows:
+            item = dict(row)
+            item["correct"] = int(item["correct"] or 0)
+            item["accuracy"] = item["correct"] / item["scored"] if item["scored"] else None
+            topics.append(item)
+        return {"session_id": session_id, "topics": topics}
+
     return app
 
 

@@ -104,6 +104,9 @@ def test_qc_batch_is_staged_promoted_and_used_for_attempt_telemetry(tmp_path):
     result = client.get(f"/api/v1/sessions/{session['session_id']}/results").json()
     assert result["items"][0]["confidence"] == 4
     assert result["items"][0]["scoring_snapshot"]["answer_key_version"].startswith("final:")
+    diagnostic = client.get(f"/api/v1/sessions/{session['session_id']}/diagnostics/topics").json()
+    assert diagnostic["topics"][0]["topic"] == "Arithmetic / Addition"
+    assert diagnostic["topics"][0]["accuracy"] == 1.0
 
 
 def test_unknown_rights_and_unresolved_media_remain_in_review(tmp_path):
