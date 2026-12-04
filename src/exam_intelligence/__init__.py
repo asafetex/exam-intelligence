@@ -1,1 +1,1 @@
-"""Exam Intelligence."""
+"""Exam Intelligence local application and integration adapters."""

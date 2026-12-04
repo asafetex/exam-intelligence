@@ -103,7 +103,7 @@ Scoring/identity/phase/alert baseline rules must not depend on web templates or 
 ## M001 modules
 
 M001 implements only:
-- DB/migrations through schema v4;
+- DB/migrations through schema v5;
 - ingestion path;
 - structured adapters + one official PDF path;
 - assessment session/scoring/attempt persistence;

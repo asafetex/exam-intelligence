@@ -1,0 +1,19 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+src/*.egg-info/
+data/*.sqlite
+data/*.sqlite-*
+exports/
+*.html
+!samples/*.html
+
+# Runtime data
+/data/*
+!/data/.gitkeep
+/capturas/*
+!/capturas/.gitkeep
+/exports/*
+!/exports/.gitkeep

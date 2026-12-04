@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "sequence": [
+    {
+      "order": 1,
+      "organization": "Polícia Civil do Estado de São Paulo",
+      "board": "VUNESP",
+      "contest_family": "PCSP 2023",
+      "source_index": "https://www.vunesp.com.br/?b=PCSP23",
+      "contests": [
+        {"exam_id": "PCSP2301", "cargo": "Delegado", "year": 2023, "source_url": "https://www.vunesp.com.br/PCSP2301"},
+        {"exam_id": "PCSP2302", "cargo": "Perito Criminal", "year": 2023, "source_url": "https://www.vunesp.com.br/PCSP2302"},
+        {"exam_id": "PCSP2303", "cargo": "Médico Legista", "year": 2023, "source_url": "https://www.vunesp.com.br/PCSP2303"},
+        {"exam_id": "PCSP2304", "cargo": "Investigador", "year": 2023, "source_url": "https://www.vunesp.com.br/PCSP2304"},
+        {"exam_id": "PCSP2305", "cargo": "Escrivão", "year": 2023, "source_url": "https://www.vunesp.com.br/PCSP2305"}
+      ],
+      "required_inputs": ["caderno PDF de cada cargo/versão", "gabarito oficial definitivo correspondente"],
+      "access_note": "A seção Provas e Gabaritos da VUNESP pode solicitar autenticação na Área do Candidato. Baixe pelos meios normais da conta; o importador só lê arquivos locais."
+    },
+    {
+      "order": 2,
+      "organization": "Polícia Federal",
+      "board": "CEBRASPE",
+      "contest_family": "PF 2025",
+      "exam_id": "PF_25",
+      "year": 2025,
+      "source_url": "https://www.cebraspe.org.br/concursos/pf_25",
+      "archive": "https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/",
+      "pilot_pair": {
+        "cargo": "Delegado de Polícia Federal",
+        "booklet": "001-01",
+        "questions_pdf": "https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/106_PF_001_01.pdf",
+        "answer_key_pdf": "https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/D202E48A0B1EBF5039E398F0B49D0186DD625DFF53498E36EE4D88DE4501E3A8.pdf"
+      },
+      "required_inputs": ["caderno PDF do cargo/matriz", "gabarito oficial definitivo do mesmo cargo/matriz"],
+      "format": "itens C/E; X significa item anulado"
+    },
+    {
+      "order": 3,
+      "organization": "Polícia Rodoviária Federal",
+      "board": "CEBRASPE",
+      "contest_family": "PRF 2021",
+      "exam_id": "PRF_21",
+      "year": 2021,
+      "source_url": "https://www.cebraspe.org.br/concursos/prf_21",
+      "archive": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/",
+      "pilot_pair": {
+        "cargo": "Policial Rodoviário Federal",
+        "booklet": "001-01",
+        "questions_pdf": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/578_PRF_001_01.PDF",
+        "answer_key_pdf": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/gab_definitivo_578_prf_001_01.pdf",
+        "question_range": "9-120; itens 1-8 de língua estrangeira usam cadernos e gabaritos próprios"
+      },
+      "required_inputs": ["caderno PDF/matriz", "gabarito oficial definitivo da mesma matriz"],
+      "format": "itens C/E; X significa item anulado"
+    }
+  ]
+}

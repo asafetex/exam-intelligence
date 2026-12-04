@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "rules_version": "improbidade-v1",
+  "description": "Regras literais editáveis para classificar questões com evidência rastreável. Regras são sugestões determinísticas, não validação jurídica.",
+  "context_any": ["improbidade administrativa", "ato de improbidade", "atos de improbidade", "lei 8.429", "lei 14.230"],
+  "rules": [
+    {
+      "id": "adm.improbidade.dolo_especifico",
+      "priority": 10,
+      "patterns": ["dolo específico", "dolo especifico", "dolo especial", "finalidade ilícita", "finalidade ilicita"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Elemento subjetivo",
+      "atomic_topic": "Dolo específico"
+    },
+    {
+      "id": "adm.improbidade.prescricao_intercorrente",
+      "priority": 20,
+      "patterns": ["prescrição intercorrente", "prescricao intercorrente"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Prescrição",
+      "atomic_topic": "Prescrição intercorrente"
+    },
+    {
+      "id": "adm.improbidade.prazo_prescricional",
+      "priority": 21,
+      "patterns": ["prazo prescricional", "prescrição da pretensão sancionadora", "prescricao da pretensao sancionadora"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Prescrição",
+      "atomic_topic": "Prazo prescricional"
+    },
+    {
+      "id": "adm.improbidade.elemento_subjetivo_dolo",
+      "priority": 30,
+      "patterns": ["elemento subjetivo", "dolo do agente", "conduta dolosa"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Elemento subjetivo",
+      "atomic_topic": "Dolo"
+    },
+    {
+      "id": "adm.improbidade.enriquecimento_ilicito",
+      "priority": 40,
+      "patterns": ["enriquecimento ilícito", "enriquecimento ilicito", "art. 9º", "artigo 9º"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Espécies de atos de improbidade",
+      "atomic_topic": "Enriquecimento ilícito"
+    },
+    {
+      "id": "adm.improbidade.dano_erario",
+      "priority": 41,
+      "patterns": ["dano ao erário", "dano ao erario", "lesão ao erário", "lesao ao erario", "art. 10"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Espécies de atos de improbidade",
+      "atomic_topic": "Prejuízo ao erário"
+    },
+    {
+      "id": "adm.improbidade.principios",
+      "priority": 42,
+      "patterns": ["violação aos princípios", "violacao aos principios", "art. 11"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Espécies de atos de improbidade",
+      "atomic_topic": "Violação de princípios"
+    },
+    {
+      "id": "adm.improbidade.sancoes",
+      "priority": 50,
+      "patterns": ["sanções por improbidade", "sancoes por improbidade", "sanções aplicáveis", "sancoes aplicaveis"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Sanções",
+      "atomic_topic": "Espécies e aplicação das sanções"
+    },
+    {
+      "id": "adm.improbidade.lei_tempo",
+      "priority": 60,
+      "patterns": ["lei 14.230/2021", "lei nº 14.230", "retroatividade da lei 14.230", "aplicação temporal da lei 14.230"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": "Aplicação da Lei 14.230/2021 no tempo",
+      "atomic_topic": "Retroatividade e direito intertemporal"
+    },
+    {
+      "id": "adm.improbidade.base",
+      "priority": 100,
+      "patterns": ["improbidade administrativa", "ato de improbidade", "atos de improbidade"],
+      "subject": "Direito Administrativo",
+      "topic": "Improbidade Administrativa",
+      "subtopic": null,
+      "atomic_topic": null
+    }
+  ]
+}

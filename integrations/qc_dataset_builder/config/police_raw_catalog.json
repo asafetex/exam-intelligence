@@ -1,0 +1,1042 @@
+{
+  "catalog_version": 1,
+  "scope": {
+    "application_year_from": 2021,
+    "application_year_to": 2026,
+    "boards": [
+      "CEBRASPE",
+      "CESPE",
+      "VUNESP"
+    ],
+    "included_roles": [
+      "Polícia Federal",
+      "Polícia Rodoviária Federal",
+      "Polícias Civis",
+      "Polícias Militares",
+      "Polícias Penais",
+      "Polícia Científica/Perícia",
+      "Guardas Municipais/Civis",
+      "Agente/Policial Judicial"
+    ],
+    "raw_policy": "Store original source files and provenance only. Do not normalize answers, remove annulled items, deduplicate questions, or assess legal freshness in this layer.",
+    "acquisition_policy": "Download only direct, public HTTPS files listed here. Do not automate account login or CAPTCHA challenges."
+  },
+  "exams": [
+    {
+      "exam_id": "PF_21_DELEGADO",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Federal",
+      "contest_name": "Concurso Carreira Policial PF 2021",
+      "role": "Delegado de Polícia Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/delegado-de-policia-federal",
+      "discovery_status": "official_public_archive; direct_files_pending",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/delegado-de-policia-federal/prova_cargo_1_delegado_de_polcia_federal.pdf/@@download/file",
+          "file_name": "PF21_delegado_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/delegado-de-policia-federal/gab_definitivo_dpf.pdf/@@download/file",
+          "file_name": "PF21_delegado_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PF_21_AGENTE",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Federal",
+      "contest_name": "Concurso Carreira Policial PF 2021",
+      "role": "Agente de Polícia Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/agente-de-policia-federal",
+      "discovery_status": "official_public_archive; direct_files_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/agente-de-policia-federal/prova_cargo_2_agente_de_polcia_federal.pdf/@@download/file",
+          "file_name": "PF21_agente_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/agente-de-policia-federal/gab_definitivo_apf.pdf/@@download/file",
+          "file_name": "PF21_agente_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PF_21_ESCRIVAO",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Federal",
+      "contest_name": "Concurso Carreira Policial PF 2021",
+      "role": "Escrivão de Polícia Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/escrivao-de-policia-federal",
+      "discovery_status": "official_public_archive; direct_files_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/escrivao-de-policia-federal/prova_cargo_3_escrivo_de_polcia_federal.pdf/@@download/file",
+          "file_name": "PF21_escrivao_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/escrivao-de-policia-federal/gab_definitivo_epf.pdf/@@download/file",
+          "file_name": "PF21_escrivao_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PF_21_PAPILOSCOPISTA",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Federal",
+      "contest_name": "Concurso Carreira Policial PF 2021",
+      "role": "Papiloscopista Policial Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/papiloscopista-policial-federal",
+      "discovery_status": "official_public_archive; direct_files_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/papiloscopista-policial-federal/prova_cargo_4_papiloscopista_policial_federal.pdf/@@download/file",
+          "file_name": "PF21_papiloscopista_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/papiloscopista-policial-federal/gab_definitivo_ppf.pdf/@@download/file",
+          "file_name": "PF21_papiloscopista_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PRF_21",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Rodoviária Federal",
+      "contest_name": "Concurso PRF 2021",
+      "role": "Policial Rodoviário Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/prf_21",
+      "discovery_status": "local_files_available; source_page_recorded",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "local_file": "data/incoming/cebraspe/PRF_21_001_01.pdf",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/prf_21",
+          "file_name": "PRF_21_001_01.pdf",
+          "notes": "Existing local file; original direct download URL not present in old manifest."
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "local_file": "data/incoming/cebraspe/PRF_21_gabarito_definitivo_001_01.pdf",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/prf_21",
+          "file_name": "PRF_21_gabarito_definitivo_001_01.pdf",
+          "notes": "Existing local file; original direct download URL not present in old manifest."
+        }
+      ]
+    },
+    {
+      "exam_id": "PC_AL_21_AGENTE",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Polícia Civil de Alagoas",
+      "contest_name": "Concurso PC/AL 2021",
+      "role": "Agente de Pol?cia",
+      "jurisdiction": "Alagoas",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+      "discovery_status": "official_public_objective_booklet_and_final_key_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/MATRIZ_600_PCAL_001.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+          "file_name": "PCAL21_agente_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/GAB_DEFINITIVO_MATRIZ_600_PCAL_001_00.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+          "file_name": "PCAL21_agente_gabarito_definitivo.pdf",
+          "version_label": "definitivo"
+        }
+      ]
+    },
+    {
+      "exam_id": "PC_PE_23",
+      "board": "CEBRASPE",
+      "year": 2024,
+      "institution": "Polícia Civil de Pernambuco",
+      "contest_name": "Concurso PC/PE 2023 (aplica??es em 2024)",
+      "role": "Agente de Pol?cia; Escriv?o de Pol?cia; Delegado de Pol?cia",
+      "jurisdiction": "Pernambuco",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/pc_pe_23",
+      "discovery_status": "official_agent_p1_p2_booklets_and_final_keys_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_pe_23",
+          "file_name": "PCPE24_agente_P1_MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.pdf",
+          "notes": "Caderno oficial CEBRASPE; arquivo inclui justificativas preliminares. A resposta final permanece no gabarito definitivo associado.",
+          "artifact_id": "PC_PE_23:question_booklet:catalog_pending:agent_p1"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PECB1_00.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_pe_23",
+          "file_name": "PCPE24_agente_P1_gabarito_definitivo.pdf",
+          "version_label": "definitivo"
+        },
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_pe_23",
+          "file_name": "PCPE24_agente_P2_MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.pdf",
+          "notes": "Caderno oficial CEBRASPE; arquivo inclui justificativas preliminares. A resposta final permanece no gabarito definitivo associado.",
+          "artifact_id": "PC_PE_23:question_booklet:catalog_pending:agent_p2"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PE001_00.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_pe_23",
+          "file_name": "PCPE24_agente_P2_gabarito_definitivo.pdf",
+          "version_label": "definitivo"
+        }
+      ]
+    },
+    {
+      "exam_id": "PREF_BOA_VISTA_23_GUARDA",
+      "board": "CEBRASPE",
+      "year": 2023,
+      "institution": "Prefeitura de Boa Vista/RR",
+      "contest_name": "Concurso Guarda Civil Municipal de Boa Vista 2023",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Roraima",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/PREF_BOA_VISTA_23_GUARDA",
+      "discovery_status": "official_public_files_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pref_boa_vista_23_guarda/arquivos/817_PREF_BOAVISTA_001_01.PDF",
+          "file_name": "BoaVista_GCM_2023_prova_817.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pref_boa_vista_23_guarda/arquivos/GAB_DEFINITIVO_817_PREF_BOAVISTA_CG1_01.PDF",
+          "file_name": "BoaVista_GCM_2023_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "CPNUJE_24_POLICIA_JUDICIAL",
+      "board": "CEBRASPE",
+      "year": 2024,
+      "institution": "TSE e Tribunais Regionais Eleitorais",
+      "contest_name": "Concurso Publico Nacional Unificado da Justica Eleitoral 2024",
+      "role": "Tecnico Judiciario - Area Administrativa - Agente da Policia Judicial (Cargo 20)",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/cpnuje_24",
+      "discovery_status": "official_p1_shared_with_cargo_21_and_p2_cargo_20_with_final_keys_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/988_CPNUJE_CB4_01.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/cpnuje_24",
+          "file_name": "CPNUJE24_Cargo20_P1_P1-CB4.pdf",
+          "notes": "Caderno oficial de conhecimentos basicos compartilhado pelos cargos 20 e 21."
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/GAB_DEFINITIVO_988_CPNUJE_CB4_01.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/cpnuje_24",
+          "file_name": "CPNUJE24_Cargo20_P1_gabarito_definitivo.pdf",
+          "notes": "Gabarito definitivo de conhecimentos basicos compartilhado pelos cargos 20 e 21.",
+          "version_label": "definitivo"
+        },
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/988_CPNUJE_020_01.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/cpnuje_24",
+          "file_name": "CPNUJE24_Cargo20_P2_prova.pdf",
+          "notes": "Caderno oficial de conhecimentos especificos do cargo 20 - Agente da Policia Judicial."
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/GAB_DEFINITIVO_988_CPNUJE_020_01.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/cpnuje_24",
+          "file_name": "CPNUJE24_Cargo20_P2_gabarito_definitivo.pdf",
+          "notes": "Gabarito oficial definitivo de conhecimentos especificos do cargo 20.",
+          "version_label": "definitivo"
+        }
+      ]
+    },
+    {
+      "exam_id": "PF_25_DELEGADO",
+      "board": "CEBRASPE",
+      "year": 2025,
+      "institution": "Polícia Federal",
+      "contest_name": "Concurso Carreira Policial PF 2025",
+      "role": "Delegado de Polícia Federal",
+      "jurisdiction": "Federal",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/PF_25",
+      "discovery_status": "local_files_available; source_page_recorded",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "local_file": "data/incoming/cebraspe/PF_25_Delegado_001_01.pdf",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/PF_25",
+          "file_name": "PF_25_Delegado_001_01.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "local_file": "data/incoming/cebraspe/PF_25_gabarito_definitivo_Delegado_001_01.pdf",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/PF_25",
+          "file_name": "PF_25_gabarito_definitivo_Delegado_001_01.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PCSP2301",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Polícia Civil do Estado de São Paulo",
+      "contest_name": "Concurso PCSP 2023",
+      "role": "Delegado de Polícia",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PCSP2301",
+      "discovery_status": "local_public_mirror_pair; booklet_version_unverified",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "local_file": "data/incoming/vunesp/PCSP2301_delegado_caderno_sem_versao.pdf",
+          "source_url": "https://assets.direitoreal.com.br/arquivos/provas/prova/138/pcsp-delegado-de-policia-civil-2023-vunesp.pdf",
+          "file_name": "PCSP2301_delegado_caderno_sem_versao.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "V2",
+          "local_file": "data/incoming/vunesp/PCSP2301_delegado_gabarito_versao2.pdf",
+          "source_url": "https://assets.direitoreal.com.br/arquivos/provas/gabarito/138/pcsp-delegado-de-policia-civil-2023-vunesp.pdf",
+          "file_name": "PCSP2301_delegado_gabarito_versao2.pdf",
+          "notes": "Raw archive only; do not pair/import until booklet version is verified."
+        }
+      ]
+    },
+    {
+      "exam_id": "PCSP2302",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Polícia Civil do Estado de São Paulo",
+      "contest_name": "Concurso PCSP 2023",
+      "role": "Perito Criminal",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PCSP2302",
+      "discovery_status": "official_final_key_public; booklet_candidate_area_login",
+      "artifacts": [
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.imprensaoficial.com.br/DO/GatewayPDF.aspx?caderno=executivo+secao+iii&data=22%2F12%2F2023&link=%2F2023%2Fexecutivo+secao+iii%2Fdezembro%2F22%2Fpag_0300_bbdd63d32ddc43b845b10ddd15dd5f1c.pdf&pagina=300&paginaordenacao=100300",
+          "source_page_url": "https://www.vunesp.com.br/PCSP2302",
+          "file_name": "PCSP2023_perito_gabarito_definitivo_DOESP_2023-12-22.pdf",
+          "notes": "Gabarito oficial publicado no Di?rio Oficial do Estado de S?o Paulo; PDF da p?gina oficial. Caderno de prova n?o catalogado pois Provas e Gabaritos redireciona ? ?rea do Candidato."
+        }
+      ]
+    },
+    {
+      "exam_id": "PCSP2303",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Polícia Civil do Estado de São Paulo",
+      "contest_name": "Concurso PCSP 2023",
+      "role": "Médico Legista",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PCSP2303",
+      "discovery_status": "official_final_key_public; booklet_candidate_area_login",
+      "artifacts": [
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://www.imprensaoficial.com.br/Certificacao/GatewayCertificaPDF.aspx?notarizacaoID=771dfe96-566a-4072-bf00-71c11c93ab0f",
+          "source_page_url": "https://www.vunesp.com.br/PCSP2303",
+          "file_name": "PCSP2023_medico_legista_gabarito_definitivo_DOESP_2023-12-20.pdf",
+          "notes": "Gabarito oficial ap?s recursos, publicado no Di?rio Oficial do Estado de S?o Paulo; registra anula??o da quest?o 67. Caderno de prova n?o catalogado pois Provas e Gabaritos redireciona ? ?rea do Candidato."
+        }
+      ]
+    },
+    {
+      "exam_id": "PCSP2304",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Polícia Civil do Estado de São Paulo",
+      "contest_name": "Concurso PCSP 2023",
+      "role": "Investigador de Polícia",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PCSP2304",
+      "discovery_status": "local_files_available",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "version_label": "V1",
+          "local_file": "data/incoming/vunesp/PCSP2304_investigador_versao1.pdf",
+          "source_page_url": "https://www.vunesp.com.br/PCSP2304",
+          "file_name": "PCSP2304_investigador_versao1.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "V1",
+          "local_file": "data/incoming/vunesp/PCSP2304_investigador_gabarito_versao1.pdf",
+          "source_page_url": "https://www.vunesp.com.br/PCSP2304",
+          "file_name": "PCSP2304_investigador_gabarito_versao1.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PCSP2305",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Polícia Civil do Estado de São Paulo",
+      "contest_name": "Concurso PCSP 2023",
+      "role": "Escrivão de Polícia",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PCSP2305",
+      "discovery_status": "local_files_available; version_inferred_from_paired_public_archive",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "version_label": "V3",
+          "local_file": "data/incoming/vunesp/PCSP2305_escrivao.pdf",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_prova/105070/vunesp-2023-pc-sp-escrivao-prova.pdf",
+          "file_name": "PCSP2305_escrivao.pdf",
+          "notes": "Booklet does not print version; same public archive record as version 3 answer key."
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "V3",
+          "local_file": "data/incoming/vunesp/PCSP2305_escrivao_gabarito.pdf",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/105070/vunesp-2023-pc-sp-escrivao-gabarito.pdf",
+          "file_name": "PCSP2305_escrivao_gabarito.pdf",
+          "notes": "Final key confirmed by Diário Oficial notice linked in the existing source manifest."
+        }
+      ]
+    },
+    {
+      "exam_id": "PMES1903",
+      "board": "VUNESP",
+      "year": 2021,
+      "institution": "Polícia Militar do Estado de São Paulo",
+      "contest_name": "Soldado PM 2ª Classe",
+      "role": "Soldado PM de 2? Classe",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMES1903",
+      "discovery_status": "public_booklet_mirror_and_official_key_versions_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://jcconcursos.com.br/media/uploads/provas/provas/concurso-pm-sp-prova-soldado-2021.pdf",
+          "source_page_url": "https://www.vunesp.com.br/PMES1903",
+          "file_name": "PMES1903_2021_prova.pdf",
+          "notes": "PDF p?blico em arquivo de concursos; proveni?ncia preservada."
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "preliminar",
+          "source_url": "https://concursos.policiamilitar.sp.gov.br/wp-content/uploads/2021/05/Com-21-321-21-Gabarito-preliminar-da-Prova-Escrita-Sd-PM-2a-Classe-Ed-1-321-21-versao-site.pdf",
+          "source_page_url": "https://concursos.policiamilitar.sp.gov.br/",
+          "file_name": "PMES1903_2021_gabarito_preliminar.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "definitivo",
+          "source_url": "https://concursos.policiamilitar.sp.gov.br/wp-content/uploads/2021/06/Com-22-321-21-Gabarito-definitivo-da-Prova-Escrita-Sd-PM-2a-Classe-Ed-1-321-21-versao-site.pdf",
+          "source_page_url": "https://concursos.policiamilitar.sp.gov.br/",
+          "file_name": "PMES1903_2021_gabarito_definitivo.pdf"
+        }
+      ]
+    },
+    {
+      "exam_id": "PMES2104",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Polícia Militar do Estado de São Paulo",
+      "contest_name": "Soldado PM 2ª Classe",
+      "role": "Soldado PM 2ª Classe",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMES2104",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "PMES2304",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Polícia Militar do Estado de São Paulo",
+      "contest_name": "Concurso PM-SP Soldado 2023/2024 (aplica??o em 24/03/2024)",
+      "role": "Soldado PM de 2? Classe",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMES2304",
+      "discovery_status": "public_pdf_pair_found; official definitive key; raw",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_prova/112646/vunesp-2023-pm-sp-soldado-prova.pdf",
+          "source_page_url": "https://www.qconcursos.com/questoes-militares/provas",
+          "file_name": "PMES2304_2024_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/112646/vunesp-2023-pm-sp-soldado-gabarito.pdf",
+          "source_page_url": "https://www.qconcursos.com/questoes-militares/provas",
+          "file_name": "PMES2304_2024_gabarito.pdf",
+          "version_label": "definitivo"
+        }
+      ]
+    },
+    {
+      "exam_id": "PMES2502",
+      "board": "VUNESP",
+      "year": 2025,
+      "institution": "Polícia Militar do Estado de São Paulo",
+      "contest_name": "Soldado PM 2ª Classe",
+      "role": "Soldado PM 2ª Classe",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMES2502",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "PSBC2301",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Prefeitura de São Bernardo do Campo",
+      "contest_name": "Guarda Municipal 3ª Classe",
+      "role": "Guarda Municipal",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PSBC2301",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "PMFM2202",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Francisco Morato",
+      "contest_name": "Concurso Guarda Municipal 2022",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMFM2202",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "PMCT2301",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de Catanduva",
+      "contest_name": "Concurso Público 04/2024",
+      "role": "Guarda Civil Municipal 3ª Classe",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMCT2301",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "PLIN2302",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de Lins",
+      "contest_name": "Concurso Público 1/2024",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "São Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PLIN2302",
+      "discovery_status": "official_page_found; files_pending",
+      "artifacts": []
+    },
+    {
+      "exam_id": "VUNESP_GCM_SAO_PAULO_26",
+      "board": "VUNESP",
+      "year": 2026,
+      "institution": "Prefeitura de S?o Paulo",
+      "contest_name": "Concurso Guarda Civil Metropolitano - 3? Classe 2026",
+      "role": "Guarda Civil Metropolitano - 3? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-sao-paulo-sp-2026-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-sao-paulo-sp-2026-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-sao-paulo-sp-2026-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-sao-paulo-sp-2026-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_ITATIBA_25",
+      "board": "VUNESP",
+      "year": 2025,
+      "institution": "Prefeitura de Itatiba",
+      "contest_name": "Concurso Guarda Municipal 2025",
+      "role": "Guarda Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-itatiba-sp-2025-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-itatiba-sp-2025-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-itatiba-sp-2025-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-itatiba-sp-2025-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_CATANDUVA_24",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de Catanduva",
+      "contest_name": "Concurso Guarda Civil Municipal 3? Classe 2024",
+      "role": "Guarda Civil Municipal 3? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-catanduva-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-catanduva-sp-2024-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-catanduva-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-catanduva-sp-2024-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_SJRP_24",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de S?o Jos? do Rio Preto",
+      "contest_name": "Concurso Guarda Civil Municipal 3? Classe 2024",
+      "role": "Guarda Civil Municipal 3? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-sao-jose-do-rio-preto-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-sao-jose-do-rio-preto-sp-2024-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "preliminar",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-sao-jose-do-rio-preto-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-sao-jose-do-rio-preto-sp-2024-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_PERUIBE_24",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de Peru?be",
+      "contest_name": "Concurso Guarda Civil Municipal 2024",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-peruibe-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-peruibe-sp-2024-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "preliminar",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-peruibe-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-peruibe-sp-2024-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_LINS_24",
+      "board": "VUNESP",
+      "year": 2024,
+      "institution": "Prefeitura de Lins",
+      "contest_name": "Concurso Guarda Civil Municipal 2024",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-lins-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-lins-sp-2024-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-lins-sp-2024-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-lins-sp-2024-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_SOROCABA_23",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Prefeitura de Sorocaba",
+      "contest_name": "Concurso Guarda Civil Municipal 2? Classe 2023",
+      "role": "Guarda Civil Municipal 2? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-sorocaba-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-sorocaba-sp-2023-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-sorocaba-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-sorocaba-sp-2023-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_JUNDIAI_23",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Prefeitura de Jundia?",
+      "contest_name": "Concurso Guarda Municipal 2023",
+      "role": "Guarda Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-jundiai-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-jundiai-sp-2023-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-jundiai-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-jundiai-sp-2023-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_SBC_23",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Prefeitura de S?o Bernardo do Campo",
+      "contest_name": "Concurso Guarda Civil Municipal 3? Classe 2023",
+      "role": "Guarda Civil Municipal 3? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-sao-bernardo-do-campo-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-sao-bernardo-do-campo-sp-2023-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-sao-bernardo-do-campo-sp-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-sao-bernardo-do-campo-sp-2023-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_PALMAS_23",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Prefeitura de Palmas",
+      "contest_name": "Concurso Guarda Metropolitano 2023",
+      "role": "Guarda Metropolitano",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-palmas-to-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-palmas-to-2023-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-palmas-to-2023-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-palmas-to-2023-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_FRANCISCO_MORATO_22",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Francisco Morato",
+      "contest_name": "Concurso Guarda Civil Municipal 2022",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-francisco-morato-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-francisco-morato-sp-2022-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "preliminar",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-francisco-morato-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-francisco-morato-sp-2022-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_SANTO_ANDRE_22",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Santo Andr?",
+      "contest_name": "Concurso Guarda Civil Municipal 2022",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-santo-andre-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-santo-andre-sp-2022-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-santo-andre-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-santo-andre-sp-2022-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_SERTAOZINHO_22",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Sert?ozinho",
+      "contest_name": "Concurso Guarda Civil Municipal 2022",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-sertaozinho-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-sertaozinho-sp-2022-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-sertaozinho-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-sertaozinho-sp-2022-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_OSASCO_22",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Osasco",
+      "contest_name": "Concurso Guarda Civil Municipal 3? Classe 2022",
+      "role": "Guarda Civil Municipal 3? Classe",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-osasco-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-osasco-sp-2022-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-osasco-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-osasco-sp-2022-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "VUNESP_GCM_GUARULHOS_22",
+      "board": "VUNESP",
+      "year": 2022,
+      "institution": "Prefeitura de Guarulhos",
+      "contest_name": "Concurso Guarda Civil Municipal 2022",
+      "role": "Guarda Civil Municipal",
+      "jurisdiction": "Brasil",
+      "official_page_url": null,
+      "discovery_status": "public_pdf_pair_found; source_is_public_exam_archive",
+      "notes": "Caderno e gabarito listados no banco p?blico Rota GCM; mantidos como arquivos brutos, sem validar situa??o do gabarito.",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/prova-gcm-guarulhos-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "prova-gcm-guarulhos-sp-2022-vunesp.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "version_label": "final",
+          "source_url": "https://rotagcm.com.br/wp-content/uploads/2026/10/gabarito-gcm-guarulhos-sp-2022-vunesp.pdf",
+          "source_page_url": "https://rotagcm.com.br/provas-guarda-municipal/vunesp/",
+          "file_name": "gabarito-gcm-guarulhos-sp-2022-vunesp.pdf",
+          "notes": "O r?tulo preliminar/definitivo ? o r?tulo exibido pelo cat?logo de origem; preservado literalmente."
+        }
+      ]
+    },
+    {
+      "exam_id": "PMES2203",
+      "board": "VUNESP",
+      "year": 2023,
+      "institution": "Pol?cia Militar do Estado de S?o Paulo",
+      "contest_name": "Concurso PM-SP Soldado 2023 (aplica??o de 12/02/2023)",
+      "role": "Soldado PM de 2? Classe",
+      "jurisdiction": "S?o Paulo",
+      "official_page_url": "https://www.vunesp.com.br/PMES2203",
+      "discovery_status": "public_pdf_pair_found; source_files_archived_raw",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_prova/92393/vunesp-2023-pm-sp-soldado-pm-de-2a-classe-prova.pdf",
+          "source_page_url": null,
+          "file_name": "PMES2203_2023_prova.pdf",
+          "version_label": "https://www.qconcursos.com/questoes-militares/provas"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/92393/vunesp-2023-pm-sp-soldado-pm-de-2a-classe-gabarito.pdf",
+          "source_page_url": "https://www.qconcursos.com/questoes-militares/provas",
+          "file_name": "PMES2203_2023_gabarito.pdf",
+          "version_label": "publicado"
+        }
+      ]
+    },
+    {
+      "exam_id": "PC_AL_21_ESCRIVAO",
+      "board": "CEBRASPE",
+      "year": 2021,
+      "institution": "Pol?cia Civil de Alagoas",
+      "contest_name": "Concurso PC/AL 2021",
+      "role": "Escriv?o de Pol?cia",
+      "jurisdiction": "Alagoas",
+      "official_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+      "discovery_status": "official_public_objective_booklet_and_final_key_cataloged",
+      "artifacts": [
+        {
+          "artifact_type": "question_booklet",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/MATRIZ_600_PCAL_002.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+          "file_name": "PCAL21_escrivao_prova.pdf"
+        },
+        {
+          "artifact_type": "answer_key",
+          "source_url": "https://cdn.cebraspe.org.br/concursos/pc_al_21/arquivos/GAB_DEFINITIVO_MATRIZ_600_PCAL_002_00.PDF",
+          "source_page_url": "https://www.cebraspe.org.br/concursos/pc_al_21",
+          "file_name": "PCAL21_escrivao_gabarito_definitivo.pdf",
+          "version_label": "definitivo"
+        }
+      ]
+    }
+  ]
+}

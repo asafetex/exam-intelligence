@@ -1,0 +1,4 @@
+beautifulsoup4>=4.12
+lxml>=5.0
+typing-extensions>=4.4.0
+pypdf>=6.21,<7

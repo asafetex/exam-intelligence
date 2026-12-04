@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Concurso AI — Importação Autorizada",
+  "version": "1.0.0",
+  "description": "Captura QConcursos pausada até autorização escrita ou exportação licenciada.",
+  "permissions": [],
+  "action": {"default_popup": "popup.html", "default_title": "Importação de fontes autorizadas"}
+}

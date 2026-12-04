@@ -173,7 +173,17 @@ These are future evidence improvements, not missing architectural understanding:
 
 ## Confidence statement
 
-As of 2026-09-01, all material engineering/product decisions presently recovered from the Exam Intelligence conversation plus the Batismo 2.0 / Masterclass Neurociência / OQF / scientific packages are represented durably either:
+## QC Builder integration parity (2026-12-04)
+
+The acquisition/ETL and candidate-measurement loop is represented in repository code and docs:
+- Builder source mirror: `integrations/qc_dataset_builder/`;
+- field mapping, rights gate, API and session flow: `QC_BUILDER_INTEGRATION.md`;
+- canonical ingestion, question-bank and attempt routes: `src/exam_intelligence/api.py`;
+- current implementation/data acceptance state: `PROJECT_STATE.md`.
+
+The code integration is complete enough for local synthetic API tests. Literal private corpus parity is intentionally not claimed: local question databases, PDFs, comments, attempts, browser profiles and cookies remain outside Git. M001 is still active until an authorized corpus, official exam/key and end-to-end candidate evidence are run locally.
+
+As of 2026-12-04, all material engineering/product decisions presently recovered from the Exam Intelligence conversation plus the Batismo 2.0 / Masterclass Neurociência / OQF / scientific packages are represented durably either:
 - normatively in domain/Learning OS documentation;
 - contextually in `PROJECT_CONTEXT_CANON.md`;
 - or as a public-safe evidence bridge where the raw source must remain private.

@@ -1,0 +1,20 @@
+[project]
+name = "qc-dataset-builder"
+version = "2.6.0"
+description = "Construtor local de dataset de questões a partir de páginas HTML salvas e exportações do usuário"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "typing-extensions>=4.4.0",
+  "pypdf>=6.21,<7",
+]
+
+[project.scripts]
+qc-dataset = "qc_dataset.cli:main"
+
+[project.optional-dependencies]
+browser = ["selenium>=4.20,<5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

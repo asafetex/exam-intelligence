@@ -207,7 +207,7 @@ target exam
 
 Resolution requires evidence appropriate to the alert, preferably delayed/unseen/equivalent validation. Clicking “done” is not mastery evidence.
 
-M001 does not need to detect alerts automatically; schema v4 exists so early attempts can later feed the loop without destructive redesign.
+M001 does not need to detect alerts automatically; schema v5 exists so early attempts can later feed the loop without destructive redesign.
 
 ## Authority Graph
 ### legal_authority

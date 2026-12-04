@@ -22,7 +22,8 @@
         "uri": {"type": ["string", "null"]},
         "adapter": {"type": "string"},
         "adapter_version": {"type": "string"},
-        "rights_status": {"type": ["string", "null"]}
+        "rights_status": {"type": ["string", "null"]},
+        "redistribution_allowed": {"type": "boolean", "default": false}
       }
     },
     "exam": {
@@ -56,6 +57,7 @@
       "required": ["number", "type", "stem", "options"],
       "properties": {
         "external_id": {"type": ["string", "null"]},
+        "source_hash": {"type": ["string", "null"]},
         "number": {"type": ["string", "integer"]},
         "type": {"enum": ["single_choice", "multi_choice", "true_false", "numeric", "short_answer"]},
         "stem": {"type": "string", "minLength": 1},
@@ -71,7 +73,7 @@
         "needs_review_reasons": {"type": "array", "items": {"type": "string"}, "default": []}
       },
       "allOf": [
-        {"if": {"properties": {"type": {"enum": ["single_choice", "multi_choice"]}}}, "then": {"properties": {"options": {"minItems": 2}}}},
+        {"if": {"properties": {"type": {"enum": ["single_choice", "multi_choice", "true_false"]}, "needs_review_reasons": {"maxItems": 0}}}, "then": {"properties": {"options": {"minItems": 2}}}},
         {"if": {"properties": {"type": {"enum": ["numeric", "short_answer"]}}}, "then": {"properties": {"options": {"maxItems": 0}}}}
       ]
     }

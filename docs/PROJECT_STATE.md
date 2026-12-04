@@ -2,7 +2,9 @@
 
 **Status:** Canonical V0 architecture frozen; Batismo 2.0 + Masterclass Neurociência + scientific learning corpus are core Learning OS inputs; Learning Alert & Remediation Engine is now a first-class component. M001 remains active.
 
-**Current DB schema version:** 4
+**Current DB schema version:** 5
+
+**Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. A question_batch_v0 adapter, loopback FastAPI ingestion/question-bank/session/attempt endpoints, and integration tests are present. No local QC corpus was uploaded. M001 remains active: the authorized 1,000+ corpus, official VUNESP exam/key, end-to-end local run and topic diagnostic still need data-backed evidence.
 
 **Active milestone:** M001 — Corpus In → First Attempt Out
 - GitHub issue: `#1`
@@ -47,11 +49,13 @@
 - Resolution requires appropriate evidence, preferably delayed unseen/equivalent validation.
 
 ### Schema/runtime readiness
-- Migration chain is now designed through schema v4.
+- Migration chain is now designed through schema v5.
 - v3: `learning_intervention` + `study_context`.
 - v4: `learning_alert` + append-oriented `learning_alert_event`.
-- Smoke tests now expect v4 and include a synthetic alert lifecycle/constraint test.
+- v5: append-only `ingestion_review_event` for reviewer decisions and reasons.
+- Smoke tests now expect v5 and include synthetic alert and ingestion-review lifecycle/constraint checks.
 - Full repository pytest execution remains an implementation-environment gate before M001 feature work is considered green.
+- A loopback-only API stages QC Builder batches, supports audited review and explicit promotion, then serves canonical questions to Mini-QC sessions. Attempts persist confidence, time, answer-key/scoring snapshots, and study context; question-bank responses omit answer keys.
 
 ## Immediate next action
 
@@ -59,7 +63,7 @@ Execute M001 on `codex/m001-foundation`:
 1. synchronize branch with current `main`;
 2. recover context using `docs/CODEX_CONTEXT_HANDOFF.md` plus Learning OS/Alert docs;
 3. run full tests first;
-4. build ingestion + canonical load;
+4. run an authorized Builder corpus through the integrated staging API and canonical promotion;
 5. prove >=1,000 structured questions;
 6. prove one official VUNESP exam + independent final key;
 7. run Mini-QC;

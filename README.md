@@ -2,7 +2,7 @@
 
 > Local-first intelligence system for competitive-exam preparation. It combines **exam evidence + candidate telemetry + Batismo 2.0 / Masterclass Neurociência + learning science + closed-loop remediation** to choose and verify the best next study action.
 
-**Status:** V0 architecture frozen · Learning OS canonicalized · Learning Alert Engine canonicalized · **Active milestone:** M001 — Corpus In → First Attempt Out · **DB schema:** v4 · **Runtime:** Python + FastAPI + Jinja/HTMX + SQLite
+**Status:** V0 architecture frozen · Learning OS canonicalized · Learning Alert Engine canonicalized · **Active milestone:** M001 — Corpus In → First Attempt Out · **DB schema:** v5 · **Runtime:** Python + FastAPI + Jinja/HTMX + SQLite
 
 ## North star
 
@@ -147,7 +147,7 @@ M001 remains deliberately narrow:
                          ↓
 adapters / PDF parser / staging / quarantine
                          ↓
-canonical identity + SQLite schema v4
+canonical identity + SQLite schema v5
                          ↓
 FastAPI Mini-QC
                          ↓
@@ -161,6 +161,8 @@ first topic diagnostic
 ```
 
 M001 does **not** implement automatic alert detection, automatic Batismo phase inference, remediation scheduling, FSRS UI or Today. It only prevents early evidence from becoming structurally unusable later.
+
+The local QC Dataset Builder ETL now feeds this same canonical SQLite bank through the validated `question_batch_v0` adapter and loopback API. See [`docs/QC_BUILDER_INTEGRATION.md`](docs/QC_BUILDER_INTEGRATION.md). The mirrored source lives in `integrations/qc_dataset_builder/`; private databases, PDFs, browser profiles, comments and attempt history are deliberately excluded from Git.
 
 ## Schema hooks
 

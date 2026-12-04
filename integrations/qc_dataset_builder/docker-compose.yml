@@ -1,0 +1,14 @@
+services:
+  qc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: qc-dataset-builder:v2
+    init: true
+    working_dir: /app
+    volumes:
+      - ./data:/app/data
+      - ./capturas:/app/capturas
+      - ./exports:/app/exports
+    environment:
+      QC_DB: /app/data/qconcursos.sqlite

@@ -19,7 +19,7 @@ Next: reviewed machine-readable interventions, practitioner outcome provenance, 
 ## M001 — Foundation: Corpus In → First Attempt Out
 **Outcome:** trustworthy exam/candidate evidence enters the system and is Learning-OS/Alert-Engine-ready.
 
-- migrations through schema v4;
+- migrations through schema v5;
 - JSON/CSV/XLSX + Quest API + one official VUNESP PDF/key path;
 - provenance/staging/quarantine;
 - identity/occurrence/caderno handling;

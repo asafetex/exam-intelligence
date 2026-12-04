@@ -10,12 +10,12 @@ M001 is still the data/assessment foundation. It must ensure the first candidate
 
 Before advanced Atomic Tree, Bank DNA, adaptive recommendations or automatic remediation, the project must prove that it can ingest thousands of questions, preserve identity/provenance, execute a question locally and persist reproducible evidence.
 
-We already know future decisions depend on phase/readiness/intervention context and on a closed alert→remediation→retest lifecycle. Schema v4 therefore adds minimal hooks; M001 does **not** implement automatic alert detection or remediation.
+We already know future decisions depend on phase/readiness/intervention context and on a closed alert→remediation→retest lifecycle. schema v5 therefore adds minimal hooks; M001 does **not** implement automatic alert detection or remediation.
 
 ## Scope
 
 ### A. Database/migrations
-- run ordered migrations programmatically through schema v4;
+- run ordered migrations programmatically through schema v5;
 - verify idempotent startup;
 - preserve foreign keys/WAL/busy timeout;
 - no destructive rewrite of merged migration history;
@@ -88,7 +88,7 @@ Show at least one basic topic-level result from persisted attempts. Descriptive 
 
 ## Required tests
 
-- migrations through v4 + idempotence;
+- migrations through v5 + idempotence;
 - Learning OS context constraints/FKs;
 - Learning Alert lifecycle constraints/FKs;
 - staging schema validation;
