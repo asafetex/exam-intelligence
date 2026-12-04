@@ -168,6 +168,7 @@ The local QC Dataset Builder ETL now feeds this same canonical SQLite bank throu
 
 - v3: `learning_intervention`, `study_context`.
 - v4: `learning_alert`, `learning_alert_event`.
+- v5: append-only `ingestion_review_event`, preserving reviewer, decision, reason, timestamp and decision snapshot for staged source records.
 
 The alert event history is append-oriented so the system can later answer:
 
