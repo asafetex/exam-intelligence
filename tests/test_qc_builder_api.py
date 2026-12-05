@@ -176,7 +176,7 @@ def test_unknown_rights_and_unresolved_media_remain_in_review(tmp_path):
 
 def test_api_health_and_validation(tmp_path):
     client = TestClient(create_app(database_path=tmp_path / "ei.sqlite", project_root=ROOT))
-    assert client.get("/api/v1/health").json()["schema_version"] == 10
+    assert client.get("/api/v1/health").json()["schema_version"] == 11
     page = client.get("/mini-qc")
     assert page.status_code == 200
     assert "Confiança antes do feedback" in page.text

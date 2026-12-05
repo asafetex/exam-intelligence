@@ -48,6 +48,11 @@ Gabarito: C
         with self.assertRaisesRegex(ValueError, "N\u00e3o encontrei o cargo"):
             parse_answer_key(mixed, cargo="Escriv\u00e3o de Pol\u00edcia Federal")
 
+    def test_cargo_selection_ignores_diacritics(self):
+        mixed = "CARGO 1: AGENTE DE POLICIA FEDERAL\nItem: 1 2 3\nGabarito: C E X\n"
+        self.assertEqual(parse_answer_key(mixed, cargo="Agente de Pol" + chr(237) + "cia Federal"),
+                         {1: "C", 2: "E", 3: "X"})
+
     def test_builds_independent_occurrences_and_preserves_annulled_status(self):
         questions, report = build_questions(ITEMS, KEY, exam_id="PF25", year=2025,
             cargo="Agente de Pol\u00edcia Federal", booklet="001-01",

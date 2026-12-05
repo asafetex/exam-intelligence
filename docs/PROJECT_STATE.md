@@ -2,11 +2,11 @@
 
 **Status:** Canonical V0 architecture frozen; Batismo 2.0 + Masterclass Neurociência + scientific learning corpus are core Learning OS inputs; Learning Alert & Remediation Engine is now a first-class component. M001 remains active.
 
-**Current DB schema version:** 10
+**Current DB schema version:** 11
 
 **Cross-project handoff:** [`SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md`](SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md) is the entrypoint for the complementary project built in the other ChatGPT conversation.
 
-**Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. The question_batch_v1 adapter accepts v0 compatibility, preserves raw request bytes as append-only Bronze observations, and uses audited review/promotion. Answer-key provenance now requires an official-document citation and explicit human verification. Identity/presentation algorithms have independent versions. A deterministic HRE provides budgeted, cached local candidate ranking with abstention and no auto-linking. Mini-QC, attempt/context persistence and topic diagnostics remain integrated. A local-only inventory found 564 questions in 45 exam groups, including 381 source-declared official keys and 15 annulled items; no corpus records were synchronized. Rights and source authenticity were not established for that local corpus. M001 remains pending an authorized 1,000+ corpus, an independently verified official VUNESP exam/key and one real local attempt.
+**Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. The question_batch_v1 adapter accepts v0 compatibility, preserves raw request bytes as append-only Bronze observations, and uses audited review/promotion. Answer-key provenance now requires an official-document citation and explicit human verification. Identity/presentation algorithms have independent versions. A deterministic HRE provides budgeted, cached local candidate ranking with abstention and no auto-linking. Mini-QC, attempt/context persistence and topic diagnostics remain integrated. The earlier 564-question inventory describes only the local Builder subset, not the handoff. The handoff was fully reconciled in private Bronze staging: 24,357 BQC SQLite questions, 24,357 CSV rows, and 24,357 RC4 JSONL questions (73,071 representations; 63,609 alternatives in each structured question projection). All remain ineligible because source rights, identity, and legacy answer claims are unverified. No canonical questions or official keys were created. M001 remains pending a rights-approved 1,000+ corpus, a successful independent official VUNESP exam/key run, and one real local attempt.
 
 **Active milestone:** M001 — Corpus In → First Attempt Out
 - GitHub issue: `#1`
@@ -51,7 +51,7 @@
 - Resolution requires appropriate evidence, preferably delayed unseen/equivalent validation.
 
 ### Schema/runtime readiness
-- Migration chain is now designed through schema v10; migrations 1–5 remain unchanged.
+- Migration chain is now designed through schema v11; migrations 1–5 remain unchanged.
 - v3: `learning_intervention` + `study_context`.
 - v4: `learning_alert` + append-oriented `learning_alert_event`.
 - v5: append-only `ingestion_review_event` for reviewer decisions and reasons.
@@ -60,9 +60,10 @@
 - v8: HRE candidate cache and append-only run snapshots.
 - v9: SQLite update/delete guards enforce append-only candidate attempts, including FK cascades.
 - v10: verified answer-key versions and reviewer decision history are append-only.
+- v11: isolated historical artifacts, source projections and candidate crosswalks; legacy claims remain ineligible.
 - Smoke tests cover migration idempotence, alert/review lifecycle, raw envelope integrity, explicit key verification, HRE budget/cache/abstention and integration behavior.
 - A loopback-only API stages QC Builder batches, supports audited review and explicit promotion, then serves canonical questions to Mini-QC sessions. Attempts persist confidence, time, answer-key/scoring snapshots, and study context; question-bank responses omit answer keys.
-- Current worktree suites passed on Python 3.13.12: 90 Exam Intelligence tests and 67 QC Builder tests after QA corrections. This is synthetic/offline evidence, not M001 real-corpus acceptance.
+- Current worktree suites passed on Python 3.13.12: 95 Exam Intelligence tests and 70 QC Builder tests after QA corrections. This is synthetic/offline evidence plus isolated legacy-staging reconciliation; it is not M001 real-corpus acceptance.
 - Session topic diagnostics summarize attempt accuracy, confidence and response time.
 
 ## Immediate next action

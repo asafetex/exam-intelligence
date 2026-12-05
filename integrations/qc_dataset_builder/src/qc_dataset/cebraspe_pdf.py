@@ -113,10 +113,18 @@ def _key_sections(text: str, cargo: str | None) -> str:
         return text
     if not cargo:
         raise ValueError("O PDF tem gabaritos de vários cargos; informe --cargo para selecionar um.")
-    target = _fold(cargo).casefold()
+    def identity(value: str) -> str:
+        return unicodedata.normalize("NFKD", _fold(value)).encode("ascii", "ignore").decode().casefold()
+
+    target = identity(cargo)
+    if len(headings) == 1:
+        heading = identity(next(iter(headings)))
+        if target in heading or heading in target:
+            return text
+        raise ValueError(f"NÃ£o encontrei o cargo {cargo!r} entre os cabeÃ§alhos do gabarito.")
     selected = []
     for index, marker in enumerate(markers):
-        heading = _fold(marker.group(1)).casefold()
+        heading = identity(marker.group(1))
         if target in heading or heading in target:
             end = markers[index + 1].start() if index + 1 < len(markers) else len(text)
             selected.append(text[marker.start():end])
@@ -167,6 +175,29 @@ def parse_answer_key(text: str, *, cargo: str | None = None) -> dict[int, str]:
             compact_answers[number] = answer
     if compact_rows and compact_answers:
         return compact_answers
+
+    # Official definitive-key PDFs can extract each 20-item table as a line of
+    # item numbers followed by a line of C/E/X values, without labels.
+    table_answers: dict[int, str] = {}
+    table_rows = 0
+    for index, line in enumerate(lines[:-1]):
+        number_tokens = re.findall(r"(?<!\d)\d{1,3}(?!\d)", line)
+        answer_tokens = re.findall(r"(?<![A-Z])([CEX])(?![A-Z])", lines[index + 1].upper())
+        if not number_tokens or len(number_tokens) != len(answer_tokens):
+            continue
+        if re.sub(r"\d{1,3}|\s+", "", line) or re.sub(r"[CEX]|\s+", "", lines[index + 1].upper()):
+            continue
+        numbers = [int(token) for token in number_tokens]
+        if numbers != list(range(numbers[0], numbers[0] + len(numbers))) or numbers[0] < 1:
+            continue
+        for number, answer in zip(numbers, answer_tokens):
+            previous = table_answers.get(number)
+            if previous and previous != answer:
+                raise ValueError(f"Gabarito conflitante para o item {number}: {previous} e {answer}.")
+            table_answers[number] = answer
+        table_rows += 1
+    if table_rows and table_answers:
+        return table_answers
 
     answers: dict[int, str] = {}
     table_count = 0

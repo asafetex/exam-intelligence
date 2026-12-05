@@ -73,6 +73,31 @@ class VunespPdfTest(unittest.TestCase):
             parse_questions(QUESTIONS.replace("2. Segunda", "3. Segunda"))
 
 
+    def test_item_number_after_running_footer_and_two_column_read_order(self):
+        text = """PROVA PREAMBULAR
+1. First question?
+(A) One.
+(B) Two.
+(C) Three.
+(D) Four.
+2. Second question?
+(A) One.
+(B) Two.
+(C) Three.
+(D) Four.
+Confidencial até o momento da aplicação.3. Third question?
+(A) One.
+(B) Two.
+(C) Three.
+(D) Four.
+"""
+        self.assertEqual([q["number"] for q in parse_questions(text)], [1, 2, 3])
+
+    def test_nonsequential_pdf_reading_order_is_sorted_by_printed_number(self):
+        text = QUESTIONS.replace("1. Primeira", "2. Primeira").replace("2. Segunda", "1. Segunda")
+        parsed = parse_questions(text)
+        self.assertEqual([q["number"] for q in parsed], [1, 2])
+
     def test_identical_question_in_a_new_exam_keeps_its_own_occurrence_id(self):
         conn = open_db(":memory:")
         try:

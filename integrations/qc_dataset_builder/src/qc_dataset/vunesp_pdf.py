@@ -73,17 +73,24 @@ def extract_pdf_text(path: str | Path) -> tuple[str, int, int]:
 
 
 def parse_questions(text: str) -> list[dict]:
+    # Some official VUNESP PDFs concatenate the running footer and the next
+    # printed item number on the same extracted-text line.
+    text = re.sub(r"(?i)(CONFIDENCIAL\s+AT[ÉE]\s+O\s+MOMENTO\s+DA\s+APLICA[ÇC][ÃA]O\.)\s*(\d{1,3}\s*[.)])",
+                  r"\1\n\2", text)
     starts = [match for match in QUESTION_START.finditer(text)
-              if not re.match(r"(?i)\s*PROVA\s+PREAMBULAR\b", text[match.end():match.end() + 40])]
+              if not re.match(r"(?i)\s*(?:PROVA\b|EXAME\s+DE\s+CONHECIMENTOS\b)",
+                              text[match.end():match.end() + 60])]
     if not starts:
         raise ValueError("Não encontrei início de questões numeradas no formato VUNESP esperado.")
     numbers = [int(m.group(1)) for m in starts]
-    if numbers != list(range(1, len(numbers) + 1)):
+    if len(numbers) != len(set(numbers)) or sorted(numbers) != list(range(1, len(numbers) + 1)):
         raise ValueError("Numeração da prova não é contínua desde 1; revise o PDF/caderno antes de importar.")
     parsed = []
     for idx, start in enumerate(starts):
         end = starts[idx + 1].start() if idx + 1 < len(starts) else len(text)
         block = text[start.end():end].strip()
+        # Running VUNESP headers may be concatenated to an option marker by PDF extraction.
+        block = re.sub(r"(?i)\b[A-Z0-9]{5,}/\d{3}-[^\n(]{1,60}(?=\([A-E]\))", " ", block)
         options = list(OPTION_START.finditer(block))
         if len(options) not in {4, 5}:
             raise ValueError(f"Questão {numbers[idx]}: esperava 4 ou 5 alternativas, encontrei {len(options)}.")
@@ -102,7 +109,7 @@ def parse_questions(text: str) -> list[dict]:
                 raise ValueError(f"Questão {numbers[idx]}: alternativa {labels[option_idx]} vazia.")
             alternatives.append({"label": labels[option_idx], "text": value})
         parsed.append({"number": numbers[idx], "statement": statement, "alternatives": alternatives})
-    return parsed
+    return sorted(parsed, key=lambda item: item["number"])
 
 
 def parse_answer_key(text: str, *, version: str | int | None = None) -> dict[int, str]:
