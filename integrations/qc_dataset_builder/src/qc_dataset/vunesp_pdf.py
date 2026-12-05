@@ -142,7 +142,8 @@ def parse_answer_key(text: str, *, version: str | int | None = None) -> dict[int
 def build_questions(question_text: str, key_text: str, *, exam_id: str, year: int,
                     booklet: str, source_url: str, question_file: str, key_file: str,
                     discipline: str | None = None,
-                    key_version: str | int | None = None) -> tuple[list[Question], dict]:
+                    key_version: str | int | None = None, exam_role: str | None = None,
+                    exam_date: str | None = None) -> tuple[list[Question], dict]:
     if not re.fullmatch(r"[A-Za-z0-9_-]{2,40}", exam_id):
         raise ValueError("exam-id deve conter 2-40 caracteres: letras, números, hífen ou sublinhado.")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,20}", booklet):
@@ -172,11 +173,13 @@ def build_questions(question_text: str, key_text: str, *, exam_id: str, year: in
                                exam=exam_id, discipline=discipline, statement=item["statement"],
                                correct_answer=answer, official_key_status="official", alternatives=alternatives,
                                source_file=f"{Path(question_file).name};{Path(key_file).name}",
-                               content_hash=digest))
+                               content_hash=digest, exam_question_number=str(item["number"]),
+                               exam_role=exam_role, exam_date=exam_date, exam_form_code=booklet))
     report = {"exam_id": exam_id, "year": year, "booklet": booklet,
               "answer_key_version": str(key_version) if key_version is not None else None,
               "questions": len(result),
               "answer_key_items": len(answers), "source_url": source_url,
+              "exam_role": exam_role, "exam_date": exam_date,
               "source_files": [Path(question_file).name, Path(key_file).name],
               "image_objects_detected": None}
     return result, report

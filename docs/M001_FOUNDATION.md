@@ -10,12 +10,12 @@ M001 is still the data/assessment foundation. It must ensure the first candidate
 
 Before advanced Atomic Tree, Bank DNA, adaptive recommendations or automatic remediation, the project must prove that it can ingest thousands of questions, preserve identity/provenance, execute a question locally and persist reproducible evidence.
 
-We already know future decisions depend on phase/readiness/intervention context and on a closed alert→remediation→retest lifecycle. schema v5 therefore adds minimal hooks; M001 does **not** implement automatic alert detection or remediation.
+We already know future decisions depend on phase/readiness/intervention context and on a closed alert→remediation→retest lifecycle. Schema v5 added the original minimal hooks; follow-up migrations v6–v10 add key provenance, immutable source observations, HRE candidate-run records and append-only guards for attempts, verified keys and review history without changing merged migrations. M001 does **not** implement automatic alert detection or remediation.
 
 ## Scope
 
 ### A. Database/migrations
-- run ordered migrations programmatically through schema v5;
+- run ordered migrations programmatically through schema v10; migrations 1–5 remain unchanged;
 - verify idempotent startup;
 - preserve foreign keys/WAL/busy timeout;
 - no destructive rewrite of merged migration history;
@@ -91,7 +91,9 @@ Show at least one basic topic-level result from persisted attempts. Descriptive 
 - migrations through v5 + idempotence;
 - Learning OS context constraints/FKs;
 - Learning Alert lifecycle constraints/FKs;
-- staging schema validation;
+- staging v0/v1 schema validation and v1 provenance constraints;
+- raw-envelope SHA integrity and append-only observation constraint;
+- HRE exact candidate, cache replay, ambiguity/media abstention and no-auto-link behavior;
 - CSV/XLSX/JSON mapping cases;
 - source duplicate vs cross-exam recurrence fixture;
 - alternate option-order/caderno fixture;

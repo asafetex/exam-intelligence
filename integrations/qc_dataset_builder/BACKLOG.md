@@ -48,10 +48,12 @@ Esses itens nao sao falhas de captura nem estao ocultos: dependem de decisao/pri
 ### INTEGRADO: Exam Intelligence
 
 - O código do Builder foi espelhado em `integrations/qc_dataset_builder/` no repositório Exam Intelligence.
-- O adapter `question_batch_v0`, staging por lote, revisão de direitos/mídia, promoção explícita, API do banco canônico e registro de tentativas/confiança/tempo estão implementados.
+- O adapter `question_batch_v1` (entrada v0 compativel), staging, envelope Bronze append-only, revisao de direitos/proveniencia/midia, promocao explicita e telemetria estao implementados.
 - A cópia local ainda não foi sincronizada para o banco Exam Intelligence. A verificação de contrato encontrou 564 questões em 45 grupos de prova, sem erro de schema; isso foi validação local, não transferência.
 - O M001 segue pendente de corpus autorizado com pelo menos 1.000 questões, um par oficial VUNESP/gabarito, ingestão executada no banco integrado e evidência de diagnóstico por tópico.
-- Testes atuais do Builder: 64; testes do Exam Intelligence: 71. Testes sintéticos não substituem a execução com o corpus aceito.
+- Testes atuais neste worktree: 67 Builder e 90 Exam Intelligence em Python 3.13.12. Testes sintéticos não substituem execução com corpus aceito.
+- HRE local deterministico tem orcamento maximo, cache, sugestoes para revisao e abstencao; sem rede, vinculo ou promocao automatica.
+- Receipts dos gates da Fase A: `../../docs/PHASE_A_EXECUTION_RECEIPT_2026-12-04.md`.
 
 ## Seguranca e direitos
 

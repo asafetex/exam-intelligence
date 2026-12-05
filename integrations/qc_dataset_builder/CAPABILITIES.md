@@ -19,7 +19,7 @@ Aplicação Python local para importar fontes autorizadas, catalogar provas, org
 - Extrai metadados, enunciados, alternativas, assuntos, gabaritos presentes em marcadores confiáveis, tentativas visíveis, comentários e referências/imagens locais quando disponíveis.
 - Mantém banco SQLite com migrações aditivas, upsert por identificador, transações, metadados parciais e auditoria de integridade/assets.
 - Exporta CSV, JSONL, Parquet opcional, documentos JSONL para indexação externa e histórico de estudo.
-- Sincroniza lotes JSON Schema v0 ao Exam Intelligence por HTTP local; envia apenas questões normalizadas e omite comentários, tentativas pessoais, caminhos e arquivos de imagem. Direitos `unknown` e referências de mídia pendentes permanecem em revisão; decisões de revisão são auditadas no destino.
+- Sincroniza lotes JSON Schema v1 ao Exam Intelligence por HTTP de loopback (a API mantem compatibilidade v0); omite comentarios, tentativas pessoais, caminhos e bytes de imagem. Direitos desconhecidos, numero da prova ausente, midia pendente e gabarito sem evidencia documental ficam em revisao.
 
 ### Provas e PDFs
 
@@ -52,7 +52,7 @@ Para sincronizar, inicie a API local do Exam Intelligence e use `python qc_datas
 - Pacote local: `qc-dataset-builder` 2.6.0; Python 3.13.12.
 - Banco inspecionado pelo `doctor`: 564 questões, 381 com gabarito oficial, 15 anuladas e zero tentativas de estudo registradas.
 - Catálogo documentado: 40 concursos e 71 arquivos verificados em novembro de 2026; isso não representa cobertura completa.
-- Testes: `python -m unittest discover -s tests` passou em 2026-12-04 (64 testes).
+- Testes Builder: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1; PYTHONPATH=integrations/qc_dataset_builder/src; py -3.13 -m pytest -q integrations/qc_dataset_builder/tests` passou em 2026-12-04 (66 testes); Exam Intelligence: 82 testes no mesmo worktree.
 - `doctor`: 11 verificações OK, zero erros e zero avisos.
 - Dados em `data/` ocupam aproximadamente 319 MB e incluem PDFs/assets, bancos e perfis do Chrome. Permanecem locais e não devem ser publicados.
 
@@ -70,7 +70,7 @@ Para sincronizar, inicie a API local do Exam Intelligence e use `python qc_datas
 
 - `src/qc_dataset/`: CLI, parser, banco, importadores, PDFs, estudo/FSRS, relatórios, backup e servidor web.
 - `web/`, `browser-extension/`: interface local e extensão pausada.
-- `src/qc_dataset/exam_intelligence.py`: conversão para staging v0 e sincronização somente para API loopback do Exam Intelligence.
+- `src/qc_dataset/exam_intelligence.py`: staging v1, ID de origem separado do numero de prova e sync somente para IP loopback sem redirecionamento.
 - `config/`: fila de concursos, catálogo de PDFs e regras de taxonomia.
 - `tests/`, `scripts/`, `samples/`: testes, validações auxiliares e fixtures.
 - `qc_dataset.py`, `pyproject.toml`, `requirements*.txt`: entrada, pacote e dependências.

@@ -13,8 +13,8 @@ def root() -> Path:
 
 def test_v0_migrations_load_and_are_idempotent():
     conn = sqlite3.connect(":memory:")
-    assert migrate(conn, root()) == 5
-    assert migrate(conn, root()) == 5
+    assert migrate(conn, root()) == 10
+    assert migrate(conn, root()) == 10
     tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     expected = {
         "question", "question_occurrence", "occurrence_option", "answer_key",
@@ -22,9 +22,11 @@ def test_v0_migrations_load_and_are_idempotent():
         "attempt", "legal_authority_version", "occurrence_authority", "stimulus_asset",
         "learning_intervention", "study_context", "learning_alert", "learning_alert_event",
         "ingestion_review_event",
+        "source_observation",
+        "hre_match_cache", "hre_run",
     }
     assert expected <= tables
-    assert conn.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()[0] == "5"
+    assert conn.execute("SELECT value FROM schema_meta WHERE key='schema_version'").fetchone()[0] == "10"
 
 
 def test_learning_os_context_constraints_and_fk():

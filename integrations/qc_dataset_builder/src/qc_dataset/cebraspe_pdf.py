@@ -259,7 +259,8 @@ def parse_items(text: str, expected_numbers: set[int]) -> list[dict]:
 
 def build_questions(question_text: str, key_text: str, *, exam_id: str, year: int,
                     cargo: str, booklet: str, source_url: str,
-                    question_file: str, key_file: str) -> tuple[list[Question], dict]:
+                    question_file: str, key_file: str,
+                    exam_date: str | None = None) -> tuple[list[Question], dict]:
     if not re.fullmatch(r"[A-Za-z0-9_-]{2,40}", exam_id):
         raise ValueError("exam-id deve conter 2-40 caracteres: letras, números, hífen ou sublinhado.")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,20}", booklet):
@@ -288,8 +289,10 @@ def build_questions(question_text: str, key_text: str, *, exam_id: str, year: in
             board="CEBRASPE", organization=cargo, exam=exam_id, statement=item["statement"],
             alternatives=alternatives, correct_answer=None if annulled else answer,
             official_key_status="annulled" if annulled else "official",
-            source_file=f"{Path(question_file).name};{Path(key_file).name}", content_hash=digest))
+            source_file=f"{Path(question_file).name};{Path(key_file).name}", content_hash=digest,
+            exam_question_number=str(item["number"]), exam_role=cargo, exam_date=exam_date,
+            exam_form_code=booklet))
     return questions, {"exam_id": exam_id, "year": year, "board": "CEBRASPE", "cargo": cargo,
-        "booklet": booklet, "questions": len(questions), "answer_key_items": len(answers),
+        "booklet": booklet, "exam_date": exam_date, "questions": len(questions), "answer_key_items": len(answers),
         "annulled_items": sum(answer == "X" for answer in answers.values()),
         "source_url": source_url, "source_files": [Path(question_file).name, Path(key_file).name]}

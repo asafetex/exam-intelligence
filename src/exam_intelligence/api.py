@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
+import math
 import os
 import re
 import sqlite3
-from datetime import datetime, timezone
+import unicodedata
+import uuid
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,9 +19,11 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from .db import open_db
+from .hre import cache_key as hre_cache_key, rank_observation
 
 ALLOWED_TO_PROMOTE = {"user_authorized", "licensed", "public_domain"}
-SCHEMA_VERSION = "qc-builder-normalization-v1"
+IDENTITY_VERSION = "qc-question-identity-v2"
+PRESENTATION_VERSION = "qc-question-presentation-v2"
 
 
 def _now() -> str:
@@ -46,8 +52,25 @@ def _safe(value: Any) -> str:
     return re.sub(r"[^A-Za-z0-9._:-]+", "-", str(value)).strip("-")[:80] or "unknown"
 
 
+def _valid_aware_timestamp(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _canonical_utc_timestamp(value: str) -> str:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError("timestamp must include a timezone")
+    return parsed.astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
 def _canonical_text(value: str) -> str:
-    return " ".join(value.casefold().split())
+    return " ".join(unicodedata.normalize("NFC", value).split())
 
 
 def _question_stimulus(conn: sqlite3.Connection, question_id: str) -> list[str]:
@@ -59,13 +82,14 @@ def _question_stimulus(conn: sqlite3.Connection, question_id: str) -> list[str]:
 
 def _question_identity(question: dict) -> str:
     options = sorted(_canonical_text(option["text"]) for option in question.get("options", []))
-    return _hash({"type": question["type"], "stem": _canonical_text(question["stem"]),
+    return _hash({"version": IDENTITY_VERSION, "type": question["type"], "stem": _canonical_text(question["stem"]),
                   "stimulus": _canonical_text(question.get("stimulus") or ""), "options": options,
-                  "media_refs": sorted(question.get("media_refs", []))})
+                  "media_hashes": sorted(value.lower() for value in question.get("media_hashes", []))})
 
 
 def _presentation_hash(question: dict) -> str:
     return _hash({
+        "version": PRESENTATION_VERSION,
         "stem": question["stem"],
         "stimulus": question.get("stimulus"),
         "media_refs": question.get("media_refs", []),
@@ -74,18 +98,67 @@ def _presentation_hash(question: dict) -> str:
     })
 
 
-def _schema(root: Path) -> dict:
-    return json.loads((root / "schemas" / "question_batch_v0.schema.json").read_text(encoding="utf-8"))
+def _schema(root: Path, version: int = 1) -> dict:
+    if version not in {0, 1}:
+        raise HTTPException(status_code=422, detail="unsupported question batch schema version")
+    return json.loads((root / "schemas" / f"question_batch_v{version}.schema.json").read_text(encoding="utf-8"))
 
 
-def _stage_batch(conn: sqlite3.Connection, payload: dict, root: Path) -> dict:
+def _validate_answer_key(question: dict) -> None:
+    status = question.get("answer_key_status", "unknown")
+    answer = question.get("answer_key")
+    if status == "annulled":
+        if answer is not None:
+            raise HTTPException(status_code=422, detail="annulled answer keys must not contain a response")
+        return
+    if status == "unknown":
+        if answer is not None:
+            raise HTTPException(status_code=422, detail="unknown answer-key status cannot contain a response")
+        return
+    if status in {"final", "changed"} and answer is None:
+        raise HTTPException(status_code=422, detail="final/changed answer keys require a response")
+    if answer is None:
+        return
+    labels = {option["label"] for option in question.get("options", [])}
+    question_type = question["type"]
+    if question_type in {"single_choice", "true_false"}:
+        valid = isinstance(answer, str) and answer in labels
+    elif question_type == "multi_choice":
+        valid = (isinstance(answer, list) and bool(answer)
+                 and all(isinstance(label, str) for label in answer)
+                 and len(answer) == len(set(answer)) and set(answer) <= labels)
+    elif question_type == "numeric":
+        valid = type(answer) in {int, float} and math.isfinite(answer)
+    else:
+        valid = isinstance(answer, str) and bool(answer.strip())
+    if not valid:
+        raise HTTPException(status_code=422, detail="answer_key value is incompatible with question type/options")
+
+
+def _stage_batch(conn: sqlite3.Connection, payload: dict, root: Path, raw_envelope: bytes | None = None) -> dict:
     try:
-        jsonschema.validate(payload, _schema(root))
+        jsonschema.validate(payload, _schema(root, payload.get("schema_version")))
     except jsonschema.ValidationError as exc:
         raise HTTPException(status_code=422, detail={"message": "invalid question batch", "path": list(exc.absolute_path)}) from exc
 
+    for question in payload.get("questions", []):
+        _validate_answer_key(question)
+        provenance = question.get("answer_key_provenance")
+        if isinstance(provenance, dict) and isinstance(provenance.get("published_at"), str):
+            try:
+                provenance["published_at"] = _canonical_utc_timestamp(provenance["published_at"])
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail="answer-key published_at must include a timezone") from exc
+
     source = payload["source"]
     exam = payload["exam"]
+    if not exam.get("external_id") and not (exam.get("role") and exam.get("exam_date") and exam.get("year")):
+        raise HTTPException(status_code=422, detail="exam identity needs external_id or role/date/year")
+    if exam.get("exam_date"):
+        try:
+            date.fromisoformat(exam["exam_date"])
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail="exam_date must be an ISO-8601 date") from exc
     batch_hash = _hash(payload)
     batch_id = f"qc-{batch_hash[:32]}"
     source_id = f"src-{batch_hash[:32]}"
@@ -122,13 +195,51 @@ def _stage_batch(conn: sqlite3.Connection, payload: dict, root: Path) -> dict:
         "INSERT OR IGNORE INTO import_batch_asset(batch_id, source_id, asset_role) VALUES (?, ?, 'question_batch')",
         (batch_id, source_id),
     )
+    raw_bytes = raw_envelope if raw_envelope is not None else _json(payload).encode("utf-8")
+    raw_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    observation_id = f"obs-{uuid.uuid4().hex}"
+    conn.execute(
+        """INSERT INTO source_observation(
+               observation_id, batch_id, source_id, raw_sha256, raw_envelope, observed_at
+           ) VALUES (?, ?, ?, ?, ?, ?)""",
+        (observation_id, batch_id, source_id, raw_sha256, raw_bytes, now),
+    )
+    external_ids = [str(q.get("external_id") or q["number"]) for q in payload["questions"]]
+    if any(not str(question["number"]).strip() for question in payload["questions"]):
+        raise HTTPException(status_code=422, detail="question number must not be empty")
+    if len(set(external_ids)) != len(external_ids):
+        raise HTTPException(status_code=422, detail="question external_id values must be unique within a batch")
     ready = needs_review = 0
+    record_ids = []
     for question in payload["questions"]:
         external_id = str(question.get("external_id") or question["number"])
         record_id = f"rec-{_hash([batch_id, external_id])[:32]}"
+        record_ids.append(record_id)
         needs = list(question.get("needs_review_reasons", []))
+        if not exam.get("role"):
+            needs.append("exam_role_unavailable")
+        if not exam.get("exam_date"):
+            needs.append("exam_date_unavailable")
+        if not exam.get("form_code"):
+            needs.append("exam_form_unavailable")
         if rights_status not in ALLOWED_TO_PROMOTE:
             needs.append("source_rights_not_confirmed")
+        provenance = question.get("answer_key_provenance") or {}
+        if question.get("media_refs") or question.get("media_hashes"):
+            needs.append("source_media_requires_review")
+        option_texts = [_canonical_text(option["text"]) for option in question.get("options", [])]
+        if len(option_texts) != len(set(option_texts)):
+            needs.append("duplicate_option_content")
+        if question.get("answer_key_status", "unknown") != "unknown" and not (
+            provenance.get("authority") == "official_document"
+            and re.fullmatch(r"[0-9a-fA-F]{64}", provenance.get("document_sha256", ""))
+            and _valid_aware_timestamp(provenance.get("published_at")) and provenance.get("locator")
+        ):
+            needs.append("answer_key_provenance_unverified")
+        elif question.get("answer_key_status", "unknown") != "unknown":
+            needs.append("answer_key_requires_independent_review")
+        if question.get("answer_key_status") in {"changed", "annulled"} and not provenance.get("supersedes_key_id"):
+            needs.append("answer_key_predecessor_missing")
         status = "needs_review" if needs else "staged"
         ready += status == "staged"
         needs_review += status == "needs_review"
@@ -145,6 +256,8 @@ def _stage_batch(conn: sqlite3.Connection, payload: dict, root: Path) -> dict:
     counts = {row[0]: row[1] for row in conn.execute(
         "SELECT status, COUNT(*) FROM ingestion_record WHERE batch_id=? GROUP BY status", (batch_id,))}
     return {"batch_id": batch_id, "source_id": source_id, "status": persisted[0],
+            "observation_id": observation_id, "raw_envelope_sha256": raw_sha256,
+            "record_ids": record_ids,
             "questions": len(payload["questions"]), "ready_for_review": counts.get("staged", 0),
             "needs_review": counts.get("needs_review", 0)}
 
@@ -161,12 +274,29 @@ def _promote_record(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[str, bo
     if reasons:
         return row["record_id"], False
 
+    key_status = q.get("answer_key_status", "unknown")
+    key_provenance = q.get("answer_key_provenance") or {}
+    has_verified_key = (
+        key_status in {"provisional", "final", "changed", "annulled"}
+        and key_provenance.get("authority") == "official_document"
+        and re.fullmatch(r"[0-9a-fA-F]{64}", key_provenance.get("document_sha256", ""))
+        and _valid_aware_timestamp(key_provenance.get("published_at")) and key_provenance.get("locator")
+        and key_provenance.get("reviewed_by") and key_provenance.get("verified_at")
+    )
+    supersedes = key_provenance.get("supersedes_key_id")
+    superseding_key = conn.execute("SELECT occurrence_id FROM answer_key WHERE answer_key_id=?", (supersedes,)).fetchone() if supersedes else None
+    if has_verified_key and supersedes and not superseding_key:
+        conn.execute("UPDATE ingestion_record SET errors_json=? WHERE record_id=?",
+                     (_json(["answer_key_supersedes_unknown_version"]), row["record_id"]))
+        return row["record_id"], False
+
     identity_hash = _question_identity(q)
     question_id = f"q-{identity_hash[:32]}"
     exam_key = _hash({"bank": exam["bank"], "organ": exam.get("organ"), "role": exam.get("role"),
-                      "year": exam.get("year"), "external_id": exam.get("external_id") or exam.get("form_code")})
+                      "year": exam.get("year"), "exam_date": exam.get("exam_date"),
+                      "external_id": exam.get("external_id")})
     exam_id = f"exam-{exam_key[:24]}"
-    form_code = exam.get("form_code") or "default"
+    form_code = exam.get("form_code") or "unknown"
     form_id = f"form-{_hash([exam_id, form_code])[:24]}"
     occurrence_hash = _presentation_hash(q)
     number = str(q["number"])
@@ -194,7 +324,7 @@ def _promote_record(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[str, bo
                question_id, question_type, canonical_stem_md, identity_hash, creation_kind,
                created_at, status, identity_version
            ) VALUES (?, ?, ?, ?, 'source_import', ?, 'active', ?)""",
-        (question_id, q["type"], q["stem"], identity_hash, _now(), SCHEMA_VERSION),
+        (question_id, q["type"], q["stem"], identity_hash, _now(), IDENTITY_VERSION),
     )
     option_ids = []
     for option in q.get("options", []):
@@ -218,6 +348,10 @@ def _promote_record(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[str, bo
             (question_id, stimulus_id),
         )
     occurrence_id = conflict["occurrence_id"] if conflict else f"occ-{_hash([form_id, number, occurrence_hash])[:28]}"
+    if superseding_key and superseding_key["occurrence_id"] != occurrence_id:
+        conn.execute("UPDATE ingestion_record SET errors_json=? WHERE record_id=?",
+                     (_json(["answer_key_supersedes_unknown_version"]), row["record_id"]))
+        return row["record_id"], False
     conn.execute(
         """INSERT OR IGNORE INTO question_occurrence(
                occurrence_id, question_id, form_id, question_number, original_stem_md,
@@ -226,7 +360,7 @@ def _promote_record(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[str, bo
         (occurrence_id, question_id, form_id, number, q["stem"], occurrence_hash,
          _json({"subject": q.get("subject"), "topic_path": q.get("topic_path"),
                 "external_id": row["external_id"], "source_hash": q.get("source_hash"),
-                "source_id": source_id}), SCHEMA_VERSION),
+                "source_id": source_id}), PRESENTATION_VERSION),
     )
     for position, (option_id, option) in enumerate(option_ids):
         conn.execute(
@@ -245,17 +379,19 @@ def _promote_record(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[str, bo
            VALUES (?, ?, ?, ?, ?)""",
         (source_id, occurrence_id, batch_id, row["external_id"], q.get("raw_locator")),
     )
-    key_status = q.get("answer_key_status", "unknown")
-    if key_status != "unknown":
+    if has_verified_key:
         key_version = f"{key_status}:{_hash(q.get('answer_key'))[:12]}"
         key_id = f"key-{_hash([occurrence_id, key_version])[:28]}"
         conn.execute(
             """INSERT OR IGNORE INTO answer_key(
                    answer_key_id, occurrence_id, key_version, official_response_json,
-                   status, source_id, notes
-               ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                   status, published_at, source_id, notes, authority_status,
+                   source_document_sha256, supersedes_key_id, verified_by, verification_reason
+               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'human_verified_official_document', ?, ?, ?, ?)""",
             (key_id, occurrence_id, key_version, _json(q.get("answer_key")), key_status,
-             source_id, "Imported from reviewed QC Builder batch"),
+             key_provenance["published_at"], source_id, "Imported from reviewed official document",
+             key_provenance["document_sha256"].lower(), supersedes,
+             key_provenance["reviewed_by"], key_provenance["verification_reason"]),
         )
     conn.execute("UPDATE ingestion_record SET status='promoted' WHERE record_id=?", (row["record_id"],))
     return row["record_id"], True
@@ -271,7 +407,11 @@ def create_app(*, database_path: Path | None = None, project_root: Path | None =
     @app.middleware("http")
     async def local_only(request: Request, call_next):
         host = request.client.host if request.client else ""
-        if host not in {"127.0.0.1", "::1", "testclient"}:
+        try:
+            loopback = ipaddress.ip_address(host).is_loopback
+        except ValueError:
+            loopback = host == "testclient"
+        if not loopback:
             return JSONResponse(status_code=403, content={"detail": "loopback clients only"})
         return await call_next(request)
 
@@ -320,14 +460,17 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
 
     @app.post("/api/v1/ingestion/qc-builder")
     async def ingest_qc_builder(request: Request):
+        raw_envelope = await request.body()
         try:
-            payload = await request.json()
+            payload = json.loads(raw_envelope)
         except Exception as exc:
             raise HTTPException(status_code=400, detail="request body must be JSON") from exc
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=422, detail="request body must be a JSON object")
         with connect() as conn:
             try:
                 conn.execute("BEGIN IMMEDIATE")
-                result = _stage_batch(conn, payload, root)
+                result = _stage_batch(conn, payload, root, raw_envelope)
                 conn.commit()
                 return result
             except Exception:
@@ -345,6 +488,67 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
             )}
         return {"batch_id": batch_id, "status": batch["status"],
                 "stats": json.loads(batch["stats_json"]), "records_by_status": counts}
+
+    @app.post("/api/v1/ingestion/records/{record_id}/hre-rank")
+    async def hre_rank(record_id: str, request: Request):
+        body = await _request_object(request)
+        budget = body.get("candidate_budget", 100)
+        if type(budget) is not int or not 1 <= budget <= 500:
+            raise HTTPException(status_code=422, detail="candidate_budget must be an integer from 1 to 500")
+        with connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            record = conn.execute("SELECT * FROM ingestion_record WHERE record_id=?", (record_id,)).fetchone()
+            if not record:
+                raise HTTPException(status_code=404, detail="ingestion record not found")
+            normalized = json.loads(record["normalized_json"] or "{}")
+            question, exam = normalized.get("question", {}), normalized.get("exam", {})
+            rows = conn.execute(
+                """SELECT q.question_id, q.question_type, q.canonical_stem_md, q.identity_hash,
+                          o.occurrence_id, o.question_number, o.metadata_json AS occurrence_metadata,
+                          e.bank, e.year, e.role, e.metadata_json AS exam_metadata
+                   FROM question q JOIN question_occurrence o ON o.question_id=q.question_id
+                   JOIN exam_form f ON f.form_id=o.form_id JOIN exam e ON e.exam_id=f.exam_id
+                   WHERE q.status='active'
+                   ORDER BY CASE WHEN q.identity_hash=? THEN 0 ELSE 1 END,
+                            CASE WHEN e.bank=? AND e.year=? THEN 0 ELSE 1 END,
+                            CASE WHEN e.role=? THEN 0 ELSE 1 END, q.question_id, o.occurrence_id
+                   LIMIT ?""",
+                (_question_identity(question), exam.get("bank"), exam.get("year"), exam.get("role"), budget),
+            ).fetchall()
+            candidates = []
+            for row in rows:
+                occurrence_metadata = json.loads(row["occurrence_metadata"] or "{}")
+                exam_metadata = json.loads(row["exam_metadata"] or "{}")
+                options = [dict(option) for option in conn.execute(
+                    """SELECT display_label AS label, original_text_md AS text FROM occurrence_option
+                       WHERE occurrence_id=? ORDER BY display_position""", (row["occurrence_id"],)
+                )]
+                candidates.append({
+                    "question_id": row["question_id"], "occurrence_id": row["occurrence_id"],
+                    "type": row["question_type"], "stem": row["canonical_stem_md"], "options": options,
+                    "stimulus": " ".join(_question_stimulus(conn, row["question_id"])),
+                    "number": row["question_number"], "bank": row["bank"], "year": row["year"],
+                    "role": row["role"], "exam_external_id": exam_metadata.get("external_id"),
+                })
+            cache_key = hre_cache_key(question, exam, candidates, budget=budget)
+            cached_row = conn.execute("SELECT result_json FROM hre_match_cache WHERE cache_key=?", (cache_key,)).fetchone()
+            cache_hit = cached_row is not None
+            if cached_row:
+                result = json.loads(cached_row["result_json"])
+            else:
+                result = rank_observation(question, exam, candidates, budget=budget)
+                conn.execute(
+                    "INSERT INTO hre_match_cache(cache_key,engine_version,result_json,created_at) VALUES(?,?,?,?)",
+                    (cache_key, result["engine_version"], _json(result), _now()),
+                )
+            run_id = f"hre-{uuid.uuid4().hex}"
+            conn.execute(
+                """INSERT INTO hre_run(run_id,record_id,cache_key,candidate_budget,candidates_scored,status,result_json,created_at)
+                   VALUES(?,?,?,?,?,?,?,?)""",
+                (run_id, record_id, cache_key, budget, result["candidates_scored"], result["status"], _json(result), _now()),
+            )
+            conn.commit()
+        return {"run_id": run_id, "cache_hit": cache_hit, **result}
 
     @app.post("/api/v1/ingestion/batches/{batch_id}/review")
     async def review_batch(batch_id: str, request: Request):
@@ -369,7 +573,30 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
                     source, question = snapshot.get("source", {}), snapshot.get("question", {})
                     if source.get("rights_status") not in ALLOWED_TO_PROMOTE or question.get("media_refs"):
                         raise HTTPException(status_code=422, detail="rights must be confirmed and media references resolved before acceptance")
-                    question["needs_review_reasons"] = []
+                    unresolved = json.loads(row["errors_json"] or "[]")
+                    resolvable = decision.get("resolved_reasons", [])
+                    protected = {"source_rights_not_confirmed", "answer_key_provenance_unverified",
+                                 "source_media_requires_review", "duplicate_option_content",
+                                 "source_question_number_unavailable", "question_type_ambiguous",
+                                 "question_number_presentation_conflict", "answer_key_supersedes_unknown_version",
+                                 "answer_key_predecessor_missing",
+                                 "exam_role_unavailable", "exam_date_unavailable", "exam_form_unavailable"}
+                    if (not isinstance(resolvable, list) or any(not isinstance(reason, str) for reason in resolvable)
+                            or not set(resolvable).issubset(set(unresolved)) or set(resolvable) & protected
+                            or set(unresolved) - set(resolvable)):
+                        raise HTTPException(status_code=422, detail={
+                            "message": "acceptance must resolve each listed reason explicitly; protected provenance/content issues require corrected source data",
+                            "unresolved_reasons": sorted(set(unresolved) - set(resolvable)),
+                        })
+                    question["needs_review_reasons"] = [r for r in question.get("needs_review_reasons", []) if r not in resolvable]
+                    if "answer_key_requires_independent_review" in resolvable:
+                        provenance = question.get("answer_key_provenance")
+                        if not isinstance(provenance, dict):
+                            raise HTTPException(status_code=422, detail="official key provenance is required")
+                        provenance["reviewed_by"] = reviewer.strip()
+                        provenance["verified_at"] = _now()
+                        provenance["verification_reason"] = decision["reason"].strip()
+                        snapshot["question"]["answer_key_provenance"] = provenance
                     conn.execute("UPDATE ingestion_record SET normalized_json=?, errors_json='[]', status='staged' WHERE record_id=?",
                                  (_json(snapshot), row["record_id"]))
                 else:
@@ -404,8 +631,14 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
                 if not accepted and row["status"] != "needs_review":
                     conn.execute("UPDATE ingestion_record SET status='needs_review' WHERE record_id=?",
                                  (row["record_id"],))
+            persisted = {row[0]: row[1] for row in conn.execute(
+                "SELECT status, COUNT(*) FROM ingestion_record WHERE batch_id=? GROUP BY status", (batch_id,))}
+            total = sum(persisted.values())
+            promoted_total = persisted.get("promoted", 0)
+            unresolved_total = total - promoted_total
+            batch_status = "complete" if total and not unresolved_total else "partial" if promoted_total else "needs_review"
             conn.execute("UPDATE import_batch SET status=?, finished_at=? WHERE batch_id=?",
-                         ("complete" if promoted and not rejected else "partial" if promoted else "needs_review", _now(), batch_id))
+                         (batch_status, _now(), batch_id))
             conn.commit()
         return {"batch_id": batch_id, "promoted": promoted, "needs_review": rejected}
 
@@ -590,8 +823,11 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
                           sp.policy_version AS scoring_version, sp.config_json AS scoring_config
                    FROM session_item si JOIN practice_session ps ON ps.session_id=si.session_id
                    JOIN question q ON q.question_id=si.question_id
-                   LEFT JOIN exam e ON e.exam_id=ps.target_exam_id
-                   LEFT JOIN scoring_policy sp ON sp.scoring_policy_id=e.scoring_policy_id
+                   LEFT JOIN exam target_exam ON target_exam.exam_id=ps.target_exam_id
+                   LEFT JOIN question_occurrence qo ON qo.occurrence_id=si.occurrence_id
+                   LEFT JOIN exam_form qf ON qf.form_id=qo.form_id
+                   LEFT JOIN exam occurrence_exam ON occurrence_exam.exam_id=qf.exam_id
+                   LEFT JOIN scoring_policy sp ON sp.scoring_policy_id=COALESCE(target_exam.scoring_policy_id, occurrence_exam.scoring_policy_id)
                    WHERE si.session_item_id=? AND si.session_id=?""", (item_id, session_id),
             ).fetchone()
             if not item:
@@ -611,9 +847,9 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
                 raise HTTPException(status_code=422, detail="final_response must match a displayed option label")
             key = conn.execute(
                 """SELECT answer_key_id, key_version, official_response_json, status
-                   FROM answer_key WHERE occurrence_id=?
-                   ORDER BY CASE status WHEN 'final' THEN 0 ELSE 1 END,
-                            published_at DESC, answer_key_id DESC LIMIT 1""",
+                   FROM answer_key WHERE occurrence_id=? AND authority_status='human_verified_official_document'
+                     AND status IN ('final','changed','annulled')
+                   ORDER BY published_at DESC, answer_key_id DESC LIMIT 1""",
                 (item["occurrence_id"],),
             ).fetchone() if item["occurrence_id"] else None
             key_status = key["status"] if key else "unknown"
@@ -621,7 +857,7 @@ $('next').addEventListener('click',async()=>{try{await nextQuestion()}catch(erro
             correctness = None
             score_value = None
             policy_config = json.loads(item["scoring_config"] or "{}") if item["scoring_config"] else {}
-            if key_status == "final" and expected is not None:
+            if key_status in {"final", "changed"} and expected is not None:
                 correctness = float(_json(selected) == _json(expected))
                 score_key = "blank" if selected is None else ("correct" if correctness == 1.0 else "incorrect")
                 score_value = float(policy_config.get(score_key, 1.0 if correctness else 0.0))

@@ -52,10 +52,13 @@ Gabarito: C
         questions, report = build_questions(ITEMS, KEY, exam_id="PF25", year=2025,
             cargo="Agente de Pol\u00edcia Federal", booklet="001-01",
             source_url="https://www.cebraspe.org.br/concursos/pf_25",
-            question_file="caderno.pdf", key_file="gabarito.pdf")
+            question_file="caderno.pdf", key_file="gabarito.pdf", exam_date="2025-07-27")
         self.assertEqual(len(questions), 3)
         self.assertEqual(questions[0].correct_answer, "C")
         self.assertEqual(questions[0].official_key_status, "official")
+        self.assertEqual((questions[0].exam_question_number, questions[0].exam_role,
+                          questions[0].exam_date, questions[0].exam_form_code),
+                         ("1", "Agente de Pol\u00edcia Federal", "2025-07-27", "001-01"))
         self.assertIsNone(questions[2].correct_answer)
         self.assertEqual(questions[2].official_key_status, "annulled")
         self.assertEqual(questions[2].alternatives[0].is_correct, None)

@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS questions (
     board TEXT,
     organization TEXT,
     exam TEXT,
+    exam_question_number TEXT,
+    exam_role TEXT,
+    exam_date TEXT,
+    exam_form_code TEXT,
     discipline TEXT,
     statement TEXT NOT NULL,
     associated_text TEXT,
@@ -165,6 +169,10 @@ def open_db(path: str | Path) -> sqlite3.Connection:
     _ensure_column(conn, "questions", "community_confidence", "TEXT")
     _ensure_column(conn, "questions", "community_support", "INTEGER")
     _ensure_column(conn, "questions", "community_conflicts", "INTEGER")
+    _ensure_column(conn, "questions", "exam_question_number", "TEXT")
+    _ensure_column(conn, "questions", "exam_role", "TEXT")
+    _ensure_column(conn, "questions", "exam_date", "TEXT")
+    _ensure_column(conn, "questions", "exam_form_code", "TEXT")
     _ensure_column(conn, "questions", "community_method", "TEXT")
     _ensure_column(conn, "study_attempts", "srs_rating", "INTEGER")
     _ensure_column(conn, "study_attempts", "due_at", "TEXT")
@@ -191,16 +199,20 @@ def upsert_question(conn: sqlite3.Connection, q: Question) -> None:
     conn.execute(
         """
         INSERT INTO questions (
-            question_id, source_url, year, board, organization, exam, discipline,
+            question_id, source_url, year, board, organization, exam, exam_question_number, exam_role, exam_date, exam_form_code, discipline,
             statement, associated_text, correct_answer, selected_answer,
             answered_correct, feedback_text, source_file, content_hash, official_key_status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(question_id) DO UPDATE SET
             source_url=COALESCE(excluded.source_url, questions.source_url),
             year=COALESCE(excluded.year, questions.year),
             board=COALESCE(excluded.board, questions.board),
             organization=COALESCE(excluded.organization, questions.organization),
             exam=COALESCE(excluded.exam, questions.exam),
+            exam_question_number=COALESCE(excluded.exam_question_number, questions.exam_question_number),
+            exam_role=COALESCE(excluded.exam_role, questions.exam_role),
+            exam_date=COALESCE(excluded.exam_date, questions.exam_date),
+            exam_form_code=COALESCE(excluded.exam_form_code, questions.exam_form_code),
             discipline=COALESCE(excluded.discipline, questions.discipline),
             statement=CASE WHEN length(excluded.statement) > length(questions.statement) THEN excluded.statement ELSE questions.statement END,
             associated_text=COALESCE(excluded.associated_text, questions.associated_text),
@@ -214,7 +226,8 @@ def upsert_question(conn: sqlite3.Connection, q: Question) -> None:
             updated_at=CURRENT_TIMESTAMP
         """,
         (
-            q.question_id, q.source_url, q.year, q.board, q.organization, q.exam, q.discipline,
+            q.question_id, q.source_url, q.year, q.board, q.organization, q.exam, q.exam_question_number,
+            q.exam_role, q.exam_date, q.exam_form_code, q.discipline,
             q.statement, q.associated_text, q.correct_answer, q.selected_answer,
             None if q.answered_correct is None else int(q.answered_correct),
             q.feedback_text, q.source_file, q.content_hash, q.official_key_status,

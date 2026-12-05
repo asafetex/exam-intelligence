@@ -43,6 +43,7 @@ This directory is the durable source of truth for Exam Intelligence. Chat histor
 | What comes next? | `ROADMAP.md` |
 | What can go wrong? | `RISK_REGISTER.md` |
 | How are we testing it? | `TESTING_STRATEGY.md` |
+| What Phase A gates were executed and what remains blocked? | `PHASE_A_EXECUTION_RECEIPT_2026-12-04.md` |
 | What terms mean? | `GLOSSARY.md` |
 
 ## Learning-OS research map

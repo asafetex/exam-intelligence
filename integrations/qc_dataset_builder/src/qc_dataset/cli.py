@@ -429,7 +429,7 @@ def cmd_import_vunesp_pdf(args) -> int:
         questions_text, key_text, exam_id=args.exam_id, year=args.year, booklet=args.booklet,
         source_url=args.source_url, question_file=args.questions_pdf,
         key_file=args.answer_key_pdf, discipline=args.discipline,
-        key_version=args.key_version,
+        key_version=args.key_version, exam_role=args.exam_role, exam_date=args.exam_date,
     )
     report.update({"question_pdf_pages": question_pages, "answer_key_pdf_pages": key_pages,
                    "image_objects_detected": question_images + key_images,
@@ -462,7 +462,8 @@ def cmd_import_cebraspe_pdf(args) -> int:
     questions, report = build_cebraspe_questions(
         question_text, key_text, exam_id=args.exam_id, year=args.year, cargo=args.cargo,
         booklet=args.booklet, source_url=args.source_url,
-        question_file=args.questions_pdf, key_file=args.answer_key_pdf)
+        question_file=args.questions_pdf, key_file=args.answer_key_pdf,
+        exam_date=args.exam_date)
     image_report = preserve_question_images(args.questions_pdf, questions, "data/assets/cebraspe")
     report.update({"question_pdf_pages": question_pages, "answer_key_pdf_pages": key_pages,
                    "image_objects_detected": question_images + key_images,
@@ -639,6 +640,8 @@ def build_parser() -> argparse.ArgumentParser:
     vunesp.add_argument("--exam-id", required=True)
     vunesp.add_argument("--year", type=int, required=True)
     vunesp.add_argument("--key-version", help="Versao numerica dentro do PDF de gabarito, se houver varias")
+    vunesp.add_argument("--exam-role", help="Cargo/função identificado na fonte oficial")
+    vunesp.add_argument("--exam-date", help="Data oficial (YYYY-MM-DD), confirme na fonte oficial")
     vunesp.add_argument("--booklet", required=True, help="Versão/tipo do caderno correspondente ao gabarito")
     vunesp.add_argument("--source-url", required=True, help="Página HTTPS oficial do concurso para proveniência")
     vunesp.add_argument("--discipline", help="Disciplina, se o PDF for específico")
@@ -653,6 +656,7 @@ def build_parser() -> argparse.ArgumentParser:
     cebraspe.add_argument("--exam-id", required=True)
     cebraspe.add_argument("--year", type=int, required=True)
     cebraspe.add_argument("--cargo", required=True, help="Cargo correspondente ao caderno e ao gabarito")
+    cebraspe.add_argument("--exam-date", help="Data oficial (YYYY-MM-DD), confirme na fonte oficial")
     cebraspe.add_argument("--booklet", required=True, help="Tipo/matriz do caderno")
     cebraspe.add_argument("--source-url", required=True, help="Página HTTPS oficial do concurso")
     cebraspe.add_argument("--out", default="exports/cebraspe-review/latest.json")

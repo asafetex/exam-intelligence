@@ -17,6 +17,8 @@ A scoring policy should define, at minimum:
 
 Attempts persist the policy/key snapshot required to reproduce historical scores.
 
+Imported answer labels are not eligible for scoring merely because a source marks them `official` or `final`. The ingestion contract requires an official-document locator, SHA-256 and publication timestamp, then an audited reviewer decision. The canonical key stores that document hash, reviewer, reason and predecessor key. Unverified legacy/platform/community answers remain outside scoring. Changed and annulled keys are retained as versions; the latest human-verified decision by publication timestamp is used for a new attempt, while the attempt snapshot preserves the version actually used.
+
 ## Cebraspe-style expected value
 
 Under the simplified classic +1 correct / -1 wrong / 0 blank rule:

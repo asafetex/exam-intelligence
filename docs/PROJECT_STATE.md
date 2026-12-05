@@ -2,11 +2,11 @@
 
 **Status:** Canonical V0 architecture frozen; Batismo 2.0 + Masterclass Neurociência + scientific learning corpus are core Learning OS inputs; Learning Alert & Remediation Engine is now a first-class component. M001 remains active.
 
-**Current DB schema version:** 5
+**Current DB schema version:** 10
 
 **Cross-project handoff:** [`SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md`](SCRAPING_TO_EXAM_INTELLIGENCE_HANDOFF.md) is the entrypoint for the complementary project built in the other ChatGPT conversation.
 
-**Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. The question_batch_v0 adapter, loopback API, audited review/promotion, Mini-QC, attempt/context persistence and session topic diagnostic are implemented. A local-only dry run found 564 questions in 45 exam groups, including 381 official keys and 15 annulled items; no corpus records were synchronized. M001 remains active until an authorized 1,000+ corpus, official VUNESP exam/key and real local attempt are evidenced.
+**Integration status (2026-12-04):** QC Dataset Builder 2.6 source is mirrored under `integrations/qc_dataset_builder/`. The question_batch_v1 adapter accepts v0 compatibility, preserves raw request bytes as append-only Bronze observations, and uses audited review/promotion. Answer-key provenance now requires an official-document citation and explicit human verification. Identity/presentation algorithms have independent versions. A deterministic HRE provides budgeted, cached local candidate ranking with abstention and no auto-linking. Mini-QC, attempt/context persistence and topic diagnostics remain integrated. A local-only inventory found 564 questions in 45 exam groups, including 381 source-declared official keys and 15 annulled items; no corpus records were synchronized. Rights and source authenticity were not established for that local corpus. M001 remains pending an authorized 1,000+ corpus, an independently verified official VUNESP exam/key and one real local attempt.
 
 **Active milestone:** M001 — Corpus In → First Attempt Out
 - GitHub issue: `#1`
@@ -51,13 +51,18 @@
 - Resolution requires appropriate evidence, preferably delayed unseen/equivalent validation.
 
 ### Schema/runtime readiness
-- Migration chain is now designed through schema v5.
+- Migration chain is now designed through schema v10; migrations 1–5 remain unchanged.
 - v3: `learning_intervention` + `study_context`.
 - v4: `learning_alert` + append-oriented `learning_alert_event`.
 - v5: append-only `ingestion_review_event` for reviewer decisions and reasons.
-- Smoke tests now expect v5 and include synthetic alert and ingestion-review lifecycle/constraint checks.
+- v6: answer-key source-document hash, authority status, predecessor key, reviewer and verification reason.
+- v7: append-only exact raw request envelope storage with SHA-256.
+- v8: HRE candidate cache and append-only run snapshots.
+- v9: SQLite update/delete guards enforce append-only candidate attempts, including FK cascades.
+- v10: verified answer-key versions and reviewer decision history are append-only.
+- Smoke tests cover migration idempotence, alert/review lifecycle, raw envelope integrity, explicit key verification, HRE budget/cache/abstention and integration behavior.
 - A loopback-only API stages QC Builder batches, supports audited review and explicit promotion, then serves canonical questions to Mini-QC sessions. Attempts persist confidence, time, answer-key/scoring snapshots, and study context; question-bank responses omit answer keys.
-- Full checkout test suites passed on 2026-12-04: 73 Exam Intelligence tests and 64 QC Builder tests in both the local source and repository mirror.
+- Current worktree suites passed on Python 3.13.12: 90 Exam Intelligence tests and 67 QC Builder tests after QA corrections. This is synthetic/offline evidence, not M001 real-corpus acceptance.
 - Session topic diagnostics summarize attempt accuracy, confidence and response time.
 
 ## Immediate next action

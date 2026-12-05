@@ -20,6 +20,12 @@ Normalization:
 
 `question.identity_hash` uses this representation and `identity_version='v0'`.
 
+## QC Builder integration identity — v2
+
+The Builder adapter uses `qc-question-identity-v2`, stored separately from the ingestion contract version. It applies Unicode NFC and whitespace normalization while preserving case, includes type, stem, stimulus text, the unordered option-text set and resolved media content hashes, and excludes source media locators. A source with unresolved media is held for review and cannot be promoted. Repeated normalized option content is quarantined because order-independent identity would otherwise hide ambiguity. The presentation hash is independently versioned as `qc-question-presentation-v2` and preserves original stem, labels/order and media locators.
+
+This adapter version does not rewrite prior canonical identity hashes. Cross-version matches remain candidate evidence for review; migration/merging is not automatic.
+
 ## Presentation identity — v0
 `presentation_hash` preserves occurrence-specific:
 - original stem rendering

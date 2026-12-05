@@ -40,6 +40,7 @@ class Question:
     board: Optional[str] = None
     organization: Optional[str] = None
     exam: Optional[str] = None
+    exam_question_number: Optional[str] = None
     discipline: Optional[str] = None
     statement: str = ""
     associated_text: Optional[str] = None
@@ -54,6 +55,9 @@ class Question:
     images: list[ImageAsset] = field(default_factory=list)
     source_file: Optional[str] = None
     content_hash: Optional[str] = None
+    exam_role: Optional[str] = None
+    exam_date: Optional[str] = None
+    exam_form_code: Optional[str] = None
 
     def to_dict(self) -> dict:
         return asdict(self)

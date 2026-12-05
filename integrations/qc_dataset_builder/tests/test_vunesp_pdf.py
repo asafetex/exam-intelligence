@@ -51,12 +51,16 @@ class VunespPdfTest(unittest.TestCase):
     def test_builds_provenanced_official_questions(self):
         questions, report = build_questions(QUESTIONS, KEY, exam_id="PMESP", year=2026,
             booklet="T1", source_url="https://www.vunesp.com.br/PMES2601",
-            question_file="caderno.pdf", key_file="gabarito.pdf", discipline="Conhecimentos Gerais")
+            question_file="caderno.pdf", key_file="gabarito.pdf", discipline="Conhecimentos Gerais",
+            exam_role="Soldado", exam_date="2026-03-01")
         self.assertEqual(report["questions"], 2)
         self.assertEqual(questions[0].question_id, "VUNESP-PMESP-T1-001")
         self.assertEqual(questions[0].correct_answer, "B")
         self.assertTrue(next(a for a in questions[0].alternatives if a.label == "B").is_correct)
         self.assertEqual(questions[0].source_file, "caderno.pdf;gabarito.pdf")
+        self.assertEqual((questions[0].exam_question_number, questions[0].exam_role,
+                          questions[0].exam_date, questions[0].exam_form_code),
+                         ("1", "Soldado", "2026-03-01", "T1"))
 
     def test_mismatched_question_and_key_cancels_import(self):
         with self.assertRaisesRegex(ValueError, "não conferem"):

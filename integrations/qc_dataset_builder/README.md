@@ -15,7 +15,7 @@ Esta V2 importa arquivos locais de fontes cujo armazenamento e processamento est
 
 ## Integração com Exam Intelligence
 
-O Exam Intelligence é o destino canônico das sessões e da telemetria. Este Builder continua responsável pela ingestão e normalização das questões e exporta lotes no contrato `question_batch_v0`.
+O Exam Intelligence é o destino canônico das sessões e da telemetria. Este Builder continua responsável pela ingestão e normalização das questões e exporta lotes no contrato `question_batch_v1`; a API ainda aceita lotes v0.
 
 1. Inicie a API local do Exam Intelligence (`python -m exam_intelligence`, padrão `127.0.0.1:8000`).
 2. Envie o lote normalizado: `python qc_dataset.py sync-exam-intelligence http://127.0.0.1:8000`.
@@ -28,6 +28,8 @@ A sincronização envia enunciados, alternativas, assuntos e gabarito oficial ve
 O código do Builder está espelhado em `integrations/qc_dataset_builder/`. Bancos SQLite, PDFs, exports, perfis de navegador, logs e tokens continuam fora do repositório.
 
 > Nao forneca cookies, credenciais ou perfil de navegador. `acquire` e a extensao nao capturam QConcursos sem autorizacao escrita ou API/exportacao licenciada. Consulte https://www.qconcursos.com/termos-de-uso/.
+
+Os importadores PDF preservam o número impresso e o código da forma/caderno. VUNESP aceita `--exam-role` e ambos os importadores aceitam `--exam-date` quando esses valores foram conferidos na fonte oficial; valores ausentes permanecem em revisão no destino.
 
 ## Banco gerado
 
