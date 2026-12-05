@@ -1,6 +1,6 @@
 # ADR 0012 — Immutable observations, verified keys and reference-first reconciliation
 
-**Status:** Accepted for the isolated Phase A branch  
+**Status:** Accepted for the isolated Phase A branch
 **Date:** 2026-12-04
 
 ## Context
