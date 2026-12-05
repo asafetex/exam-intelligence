@@ -23,7 +23,7 @@ O Exam Intelligence é o destino canônico das sessões e da telemetria. Este Bu
 4. Depois de conferir origem, gabarito e direitos, promova explicitamente: `POST /api/v1/ingestion/batches/{batch_id}/promote` com `{"confirm": true}`.
 5. O Exam Intelligence disponibiliza as questões canônicas em `/api/v1/question-bank/questions` e registra sessões/tentativas pela própria API.
 
-A sincronização envia enunciados, alternativas, assuntos e gabarito oficial versionável. Ela não envia comentários comunitários, respostas importadas do usuário, histórico local de estudo, caminhos de arquivos ou bytes de imagens. O alvo do cliente é restrito a loopback; a origem usa `rights_status=unknown` por padrão e `redistribution_allowed=false`.
+A sincronização envia enunciados, alternativas, assuntos e gabarito declarado pela fonte; a pontuação exige verificação documental. Ela não envia comentários comunitários, respostas importadas do usuário, histórico local de estudo, caminhos de arquivos ou bytes de imagens. O alvo do cliente é restrito a loopback; a origem usa `rights_status=unknown` por padrão e `redistribution_allowed=false`.
 
 O código do Builder está espelhado em `integrations/qc_dataset_builder/`. Bancos SQLite, PDFs, exports, perfis de navegador, logs e tokens continuam fora do repositório.
 
