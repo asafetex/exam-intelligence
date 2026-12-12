@@ -21,6 +21,8 @@ This directory is the durable source of truth for Exam Intelligence. Chat histor
 | How should code modules be organized? | `IMPLEMENTATION_MAP.md` |
 | What entities exist and why? | `DOMAIN_MODEL.md` + `DATA_MODEL.md` |
 | How does corpus ingestion work? | `INGESTION_ENGINE.md` |
+| How is the untrusted 24k-question BQC/CESPE corpus researched occurrence-by-occurrence? | `BQC_CESPE_RECONCILIATION.md` |
+| What is the executable backlog and status for BQC/CESPE reconstruction? | `BQC_CESPE_RECONCILIATION_BACKLOG.md` |
 | How does local QC Builder feed the canonical corpus and attempt telemetry? | `QC_BUILDER_INTEGRATION.md` |
 | How do duplicate/repeated questions work? | `QUESTION_IDENTITY_AND_RECURRENCE.md` |
 | How are question structures/distractors modeled? | `QUESTION_TAXONOMY.md` |

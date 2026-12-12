@@ -16,7 +16,8 @@ dependencies = [
   "jsonschema>=4.25",
   "openpyxl>=3.1",
   "pandas>=2.3",
-  "httpx>=0.28"
+  "httpx>=0.28",
+  "pymupdf>=1.25"
 ]
 
 [project.optional-dependencies]

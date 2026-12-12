@@ -71,6 +71,50 @@ The pytest suites use synthetic fixtures and local SQLite databases. They do not
 Fase B, external publication, GitHub push/merge, and issue closure remain deferred.
 
 
+## Reconciliation implementation addendum: `PHASE-A-20261205-RUN-03`
+
+This addendum records follow-on implementation for occurrence-level BQC/CESPE reconstruction. It does not accept A09, close M001, promote questions, modify the original/private source databases, or supersede the earlier gate evidence. The original 24,357-row research queue was read-only for the pilot; the 100-target batch ran in a separate SQLite backup.
+
+| Gate | Updated status | Evidence / remaining limit |
+|---|---|---|
+| A00 | **PASS — isolation preserved** | Source database and captured PDFs remained under private temporary storage; index, manifest, pilot clone, and candidate export were outside Git. No merge, deploy, push, or promotion. |
+| A01 | **PASS — conservation measured** | Source queue report: 24,357 inputs/preserved snapshots, 0 hash failures, 62 unique targets with a search attempt, 24,295 unprocessed, 238 repeated-stem candidate groups / 246 excess records, conservation total 24,357. The 24,357 are still untrusted legacy occurrences. |
+| A02 | **PASS — tested workflow additions** | Added schema v6 append-only terminal disposition events, explicit reopen, canonical document-type aliases, deterministic target selection, report output, source-index candidate matching, and stricter field review guards. Focused suite passed after changes; see final verification record below. |
+| A03 | **OPEN — no automated external acquisition** | This run indexed already captured official PDFs only. It did not access private cookies/sessions or acquire from Qconcursos. A public discovery connector and rights review remain backlog items. |
+| A04 | **PASS — isolated discovery pilot; full reconciliation open** | Private index: 49 CEBRASPE PDFs / 536 pages, hash-verified. Clone pilot: 100 prioritized targets processed, 240 candidate pages across 30 targets; 18 non-ambiguous top candidates, 12 ambiguous, 69 without candidate, 1 query too short. Original queue unchanged. Pilot conservation passed; 24,195 remain unsearched/un-dispositioned in the clone. No result was accepted or promoted. |
+| A05 | **PARTIAL — official references available; golden calibration incomplete** | Candidate ranking abstains on ties and short queries; index score was optimized to a bounded set of rare-token windows. Ten-query smoke took 0.986 seconds. No independently annotated precision/recall set or VUNESP golden run was created in this sprint. |
+| A06 | **TESTED — conservation/report only** | Queue reports processing, dispositions, conflicts, official booklet/key coverage, eligibility, review/homologation and conservation. No accepted real corpus analytics/Gold claims. |
+| A07 | **OPEN — M001 evidence still absent** | The legacy dataset remains ineligible; no real Mini-QC attempt on accepted data. User participation, rights-approved corpus and official VUNESP golden validation remain required. |
+| A08 | **PASS — local implementation checks** | Focused reconciliation/index tests passed; full EI and QC Builder suites, lint, compile, and diff checks are recorded after the final validation below. No production restore/concurrency exercise. |
+| A09 | **PENDING — independent audit + explicit owner acceptance** | Must remain open. |
+
+New files include `BQC_CESPE_RECONCILIATION_BACKLOG.md`, `src/exam_intelligence/official_source_index.py`, and associated tests. All PDFs, extracted page text, hashes/manifest, queue backups and pilot exports remain private and are excluded from the repository. Candidate pages are discovery leads only, never homologation.
+
+### RUN-03 final verification
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+pytest -q -p no:cacheprovider
+# 145 passed (Exam Intelligence)
+
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+$env:PYTHONPATH='integrations/qc_dataset_builder/src'
+pytest -q -p no:cacheprovider integrations/qc_dataset_builder/tests
+# 70 passed (QC Builder)
+
+$env:PYTHONPATH='src'; python -m compileall -q src
+ruff check src/exam_intelligence/reconciliation_research.py `
+  src/exam_intelligence/official_source_index.py `
+  tests/test_reconciliation_research.py tests/test_official_source_index.py
+# All checks passed
+
+git diff --check
+# passed; Git reported only a line-ending normalization warning for PROJECT_STATE.md
+```
+
+Pytest plugin autoload was disabled because a globally installed `anchorpy` plugin requires the unavailable `pytest_xprocess` package. The failed first invocation using an already-existing `.pytest-tmp` path hit a Windows permission error while pytest tried to clean that directory; the passing runs used pytest's fresh temporary directory. This did not require deleting or changing existing workspace data.
+
+
 ## Completeness audit addendum: `PHASE-A-20261204-RUN-02`
 
 This addendum supersedes RUN-01 inventory and execution counts where they conflict. It preserves the three existing commits and records new work on `codex/handoff-phase-a`; no merge, deploy, promotion or push was performed.
@@ -89,3 +133,12 @@ This addendum supersedes RUN-01 inventory and execution counts where they confli
 | A09 | **PENDING — independent audit + owner acceptance** | Must remain open until independent review and explicit owner acceptance. |
 
 New implementation adds migration v11 and an isolated historical-intake utility. `HANDOFF_PARITY_AUDIT_2026-12-04.md` records per-capability implementation, evidence and gaps. `HISTORICAL_RECONCILIATION_2026-12-04.md` is the sanitized quantitative receipt. An audit bundle is prepared separately; it contains no database, licensed PDFs, raw corpus or personal telemetry.
+
+
+## Continuation receipt: batch recovery hardening (2026-12-12)
+
+This continuation preserves the existing commits and the `codex/handoff-phase-a` branch. The local official-index matcher now serializes batches per research queue, including calls with different output files, persists selected target IDs and completed-target checkpoints in an atomic private manifest, persists each result row with the append-only attempt, and regenerates the JSONL artifact from all ledger attempts tied to the same index SHA-256. Existing ledger entries without result snapshots can rebuild their candidate view from the immutable private index. An automated test deleted the output after the first completed attempt and confirmed that rerunning the same target restored the output, skipped the existing attempt, and kept the attempt count at one. A concurrency test also started two calls for the same queued target using different output files; only one call created the ledger attempt, and both artifacts were rebuilt.
+
+Validation: Exam Intelligence suite **78 passed**; QC Builder suite **70 passed**; Ruff on `reconciliation_research.py`, `official_source_index.py`, and their two test modules **passed**; `python -m compileall -q src tests` and `git diff --check` **passed**. `ruff check .` was also run and reported 61 findings in other legacy files/integrations; none are in the four changed Python files. Pytest plugin autoload remained disabled because the globally installed AnchorPy plugin cannot import the absent `pytest_xprocess` package.
+
+No large-corpus search was run in this continuation. Candidate ranking still needs an independently labeled precision/recall sample before scale; the 24,357-question source is still untrusted, human reviews and homologations remain zero, M001 acceptance is open, and A09 remains pending. No merge, push, deployment, canonical promotion, or source-database mutation occurred.
